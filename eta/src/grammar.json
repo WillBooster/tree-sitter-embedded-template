@@ -228,19 +228,7 @@
         "members": [
           {
             "type": "PATTERN",
-            "value": "[^'\"`/{\\}]+"
-          },
-          {
-            "type": "STRING",
-            "value": "/"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "_string"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "_block_comment"
+            "value": "[^{}]+"
           },
           {
             "type": "SEQ",

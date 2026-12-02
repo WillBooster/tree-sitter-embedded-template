@@ -22,7 +22,7 @@ module.exports = grammar({
     ),
 
     _expression: ($) => repeat1(choice(
-      /[^'"`/{\}]+/, '/', $._string, $._block_comment, seq('{', optional($._expression), '}'),
+      /[^{}]+/, seq('{', optional($._expression), '}'),
     )),
   },
 });
