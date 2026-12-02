@@ -20,3 +20,14 @@ Literal braces and backticks in a substitution preserve the next tag
 ---
 
 (template (output_directive (code)) (content) (output_directive (code)))
+
+====================
+A quote in a regex before a multiline argument preserves output tags
+:language(eta)
+====================
+<%~ /'/.test(
+  'a'
+) %> after <%~ 1 %>
+---
+
+(template (output_directive (code)) (content) (output_directive (code)))

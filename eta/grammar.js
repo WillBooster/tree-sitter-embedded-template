@@ -1,3 +1,5 @@
+const whitespace = /[\t-\r\p{Zs}\u2028\u2029\uFEFF]/u;
+
 module.exports = grammar({
   name: 'eta',
   extras: () => [],
@@ -7,7 +9,11 @@ module.exports = grammar({
 
     directive: ($) => seq(/<%[-_]?/, optional($.code), choice('%>', '-%>', '_%>')),
 
-    output_directive: ($) => seq(/<%[-_]?[\t-\r \p{Zs}\u2028\u2029\uFEFF]*[=~]/, optional($.code), choice('%>', '-%>', '_%>')),
+    output_directive: ($) => seq(
+      token(seq(/<%[-_]?/, repeat(whitespace), /[=~]/)),
+      optional($.code),
+      choice('%>', '-%>', '_%>'),
+    ),
 
     content: () => prec.right(repeat1(/[^<]+|<([^<%][^<]*)?/)),
 
@@ -15,16 +21,23 @@ module.exports = grammar({
 
     _block_comment: () => seq('/*', repeat(choice(/[^*]+/, '*')), '*/'),
 
-    _string: ($) => choice(
-      /'(?:[^'\\]|\\[\s\S])*'/,
-      /"(?:[^"\\]|\\[\s\S])*"/,
-      $._template_literal,
+    _string: () => choice(
+      quotedString("'", /[^'\\\r\n]+/, /[^']+/),
+      quotedString('"', /[^"\\\r\n]+/, /[^"]+/),
+      firstCompleteLiteral('`', /[^`]+/, templateLiteral()),
     ),
-
-    // Eta searches forward from a backtick for its first complete templateLitReg match.
-    _template_literal: () => seq(repeat(seq('`', optional(/[^`]+/))), templateLiteral()),
   },
 });
+
+function quotedString(quote, text, interveningText) {
+  const escape = seq('\\', choice(whitespace, /[a-zA-Z0-9_'"\\`]/));
+  return firstCompleteLiteral(quote, interveningText, token(seq(quote, repeat(choice(text, escape)), quote)));
+}
+
+// Eta's singleQuoteReg, doubleQuoteReg and templateLitReg search forward from the first quote.
+function firstCompleteLiteral(quote, interveningText, literal) {
+  return seq(repeat(seq(quote, optional(interveningText))), literal);
+}
 
 function templateLiteral() {
   const escaped = /\\[\s\S]/;
