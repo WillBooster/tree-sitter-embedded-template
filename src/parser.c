@@ -29,16 +29,16 @@ enum ts_symbol_identifiers {
   anon_sym_LT_PERCENT = 5,
   anon_sym_LT_PERCENT_ = 6,
   anon_sym_LT_PERCENT_PIPE = 7,
-  anon_sym_LT_PERCENT_TILDE = 8,
-  anon_sym_PERCENT_GT = 9,
-  anon_sym_DASH_PERCENT_GT = 10,
-  anon_sym_EQ_PERCENT_GT = 11,
-  anon_sym__PERCENT_GT = 12,
-  anon_sym_LT_PERCENT_EQ = 13,
-  anon_sym_LT_PERCENT_EQ_EQ = 14,
-  anon_sym_LT_PERCENT_PIPE_EQ = 15,
-  anon_sym_LT_PERCENT_PIPE_EQ_EQ = 16,
-  anon_sym_LT_PERCENT_DASH = 17,
+  anon_sym_PERCENT_GT = 8,
+  anon_sym_DASH_PERCENT_GT = 9,
+  anon_sym_EQ_PERCENT_GT = 10,
+  anon_sym__PERCENT_GT = 11,
+  anon_sym_LT_PERCENT_EQ = 12,
+  anon_sym_LT_PERCENT_EQ_EQ = 13,
+  anon_sym_LT_PERCENT_PIPE_EQ = 14,
+  anon_sym_LT_PERCENT_PIPE_EQ_EQ = 15,
+  anon_sym_LT_PERCENT_DASH = 16,
+  anon_sym_LT_PERCENT_TILDE = 17,
   anon_sym_LT_PERCENT_POUND = 18,
   anon_sym_LT_PERCENTgraphql = 19,
   sym_template = 20,
@@ -81,7 +81,6 @@ static const uint32_t ts_symbol_name_offsets[] = {
   [anon_sym_LT_PERCENT] = 222,
   [anon_sym_LT_PERCENT_] = 105,
   [anon_sym_LT_PERCENT_PIPE] = 4,
-  [anon_sym_LT_PERCENT_TILDE] = 0,
   [anon_sym_PERCENT_GT] = 122,
   [anon_sym_DASH_PERCENT_GT] = 117,
   [anon_sym_EQ_PERCENT_GT] = 113,
@@ -91,6 +90,7 @@ static const uint32_t ts_symbol_name_offsets[] = {
   [anon_sym_LT_PERCENT_PIPE_EQ] = 125,
   [anon_sym_LT_PERCENT_PIPE_EQ_EQ] = 130,
   [anon_sym_LT_PERCENT_DASH] = 218,
+  [anon_sym_LT_PERCENT_TILDE] = 0,
   [anon_sym_LT_PERCENT_POUND] = 229,
   [anon_sym_LT_PERCENTgraphql] = 24,
   [sym_template] = 87,
@@ -115,7 +115,6 @@ static const TSSymbol ts_symbol_map[] = {
   [anon_sym_LT_PERCENT] = anon_sym_LT_PERCENT,
   [anon_sym_LT_PERCENT_] = anon_sym_LT_PERCENT_,
   [anon_sym_LT_PERCENT_PIPE] = anon_sym_LT_PERCENT_PIPE,
-  [anon_sym_LT_PERCENT_TILDE] = anon_sym_LT_PERCENT_TILDE,
   [anon_sym_PERCENT_GT] = anon_sym_PERCENT_GT,
   [anon_sym_DASH_PERCENT_GT] = anon_sym_DASH_PERCENT_GT,
   [anon_sym_EQ_PERCENT_GT] = anon_sym_EQ_PERCENT_GT,
@@ -125,6 +124,7 @@ static const TSSymbol ts_symbol_map[] = {
   [anon_sym_LT_PERCENT_PIPE_EQ] = anon_sym_LT_PERCENT_PIPE_EQ,
   [anon_sym_LT_PERCENT_PIPE_EQ_EQ] = anon_sym_LT_PERCENT_PIPE_EQ_EQ,
   [anon_sym_LT_PERCENT_DASH] = anon_sym_LT_PERCENT_DASH,
+  [anon_sym_LT_PERCENT_TILDE] = anon_sym_LT_PERCENT_TILDE,
   [anon_sym_LT_PERCENT_POUND] = anon_sym_LT_PERCENT_POUND,
   [anon_sym_LT_PERCENTgraphql] = anon_sym_LT_PERCENTgraphql,
   [sym_template] = sym_template,
@@ -149,7 +149,6 @@ static const uint8_t ts_symbol_metadata[] = {
   [anon_sym_LT_PERCENT] = 1,
   [anon_sym_LT_PERCENT_] = 1,
   [anon_sym_LT_PERCENT_PIPE] = 1,
-  [anon_sym_LT_PERCENT_TILDE] = 1,
   [anon_sym_PERCENT_GT] = 1,
   [anon_sym_DASH_PERCENT_GT] = 1,
   [anon_sym_EQ_PERCENT_GT] = 1,
@@ -159,6 +158,7 @@ static const uint8_t ts_symbol_metadata[] = {
   [anon_sym_LT_PERCENT_PIPE_EQ] = 1,
   [anon_sym_LT_PERCENT_PIPE_EQ_EQ] = 1,
   [anon_sym_LT_PERCENT_DASH] = 1,
+  [anon_sym_LT_PERCENT_TILDE] = 1,
   [anon_sym_LT_PERCENT_POUND] = 1,
   [anon_sym_LT_PERCENTgraphql] = 1,
   [sym_template] = 3,
@@ -202,17 +202,17 @@ static const uint16_t ts_lex_table[] = {
   73, 20, 24, 16386, 80, 21, 24, 16386, 87, 22, 24, 16386, 52, 16, 24, 16386, 
   0, 0, 0, 16387, 9, 23, 27, 16388, 27, 24, 27, 16388, 0, 0, 0, 16389, 
   0, 25, 0, 16390, 0, 0, 0, 16391, 48, 26, 0, 16392, 0, 0, 0, 16393, 
-  0, 0, 0, 16394, 0, 0, 0, 16395, 0, 0, 0, 16396, 0, 0, 0, 16397, 
-  51, 27, 0, 16398, 0, 0, 0, 16399, 55, 28, 0, 16400, 0, 0, 0, 16401, 
+  0, 0, 0, 16394, 0, 0, 0, 16395, 0, 0, 0, 16396, 51, 27, 0, 16397, 
+  0, 0, 0, 16398, 55, 28, 0, 16399, 0, 0, 0, 16400, 0, 0, 0, 16401, 
   0, 0, 0, 16402, 0, 0, 0, 16403, 0, 0, 0, 16404, 2, 17, 65535, 0, 
-  25, 42, 25, 28, 25, 41, 2, 8218, 25, 37, 5, 25, 25, 30, 23, 0, 
-  25, 14, 6, 34, 23, 29, 7, 35, 23, 0, 1, 17, 25, 31, 25, 32, 
-  1, 8210, 1, 8212, 1, 8211, 1, 8213, 17, 0, 1, 8214, 8, 36, 17, 5, 
-  17, 0, 24, 0, 17, 0, 17, 33, 17, 0, 3, 0, 24, 0, 9, 12, 
+  25, 42, 25, 28, 25, 40, 2, 8218, 25, 36, 5, 25, 25, 30, 23, 0, 
+  25, 14, 6, 33, 23, 29, 7, 34, 23, 0, 1, 17, 25, 31, 25, 41, 
+  1, 8210, 1, 8212, 1, 8211, 1, 8213, 17, 0, 1, 8214, 8, 35, 17, 5, 
+  17, 0, 24, 0, 17, 0, 17, 32, 17, 0, 3, 0, 24, 0, 9, 12, 
   3, 8210, 3, 8212, 10, 13, 3, 8213, 4, 0, 3, 8214, 11, 43, 4, 8210, 
   4, 8215, 12, 10, 4, 8215, 15, 0, 4, 8215, 13, 11, 15, 0, 15, 16, 
-  14, 9, 15, 16, 16, 0, 15, 16, 26, 39, 16, 0, 16, 0, 27, 38, 
-  16, 0, 18, 0, 16, 0, 28, 40, 18, 29, 18, 0, 65535, 0, 18, 0, 
+  14, 9, 15, 16, 16, 0, 15, 16, 26, 38, 16, 0, 16, 0, 27, 37, 
+  16, 0, 18, 0, 16, 0, 28, 39, 18, 29, 18, 0, 65535, 0, 18, 0, 
   19, 0, 18, 0, 65535, 0, 19, 6, 19, 15, 65535, 0, 19, 15, 20, 0, 
   19, 15, 65535, 0, 20, 7, 20, 15, 65535, 0, 20, 15, 21, 0, 20, 15, 
   65535, 0, 21, 8, 21, 15, 65535, 0, 21, 15, 22, 0, 21, 15, 65535, 0, 
@@ -228,7 +228,7 @@ static const TSLexerMode ts_lex_modes[] = {
 };
 
 static const uint8_t ts_lex_mode_ids[STATE_COUNT] = {
-  0, 1, 1, 1, 1, 1, 2, 0, 1, 2, 1, 2, 1, 0, 1, 0, 
+  0, 1, 1, 1, 1, 1, 2, 0, 1, 2, 1, 2, 0, 1, 0, 1, 
   2, 1, 1, 2, 0, 1, 3, 1, 3, 3, 0, 
 };
 
@@ -241,7 +241,6 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][TOKEN_COUNT] = {
     [anon_sym_LT_PERCENT] = ACTIONS(1),
     [anon_sym_LT_PERCENT_] = ACTIONS(1),
     [anon_sym_LT_PERCENT_PIPE] = ACTIONS(1),
-    [anon_sym_LT_PERCENT_TILDE] = ACTIONS(1),
     [anon_sym_PERCENT_GT] = ACTIONS(1),
     [anon_sym_DASH_PERCENT_GT] = ACTIONS(1),
     [anon_sym_EQ_PERCENT_GT] = ACTIONS(1),
@@ -251,6 +250,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][TOKEN_COUNT] = {
     [anon_sym_LT_PERCENT_PIPE_EQ] = ACTIONS(1),
     [anon_sym_LT_PERCENT_PIPE_EQ_EQ] = ACTIONS(1),
     [anon_sym_LT_PERCENT_DASH] = ACTIONS(1),
+    [anon_sym_LT_PERCENT_TILDE] = ACTIONS(1),
     [anon_sym_LT_PERCENT_POUND] = ACTIONS(1),
     [anon_sym_LT_PERCENTgraphql] = ACTIONS(1),
   },
@@ -261,12 +261,12 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][TOKEN_COUNT] = {
     [anon_sym_LT_PERCENT] = ACTIONS(4),
     [anon_sym_LT_PERCENT_] = ACTIONS(32772),
     [anon_sym_LT_PERCENT_PIPE] = ACTIONS(4),
-    [anon_sym_LT_PERCENT_TILDE] = ACTIONS(32772),
     [anon_sym_LT_PERCENT_EQ] = ACTIONS(5),
     [anon_sym_LT_PERCENT_EQ_EQ] = ACTIONS(32773),
     [anon_sym_LT_PERCENT_PIPE_EQ] = ACTIONS(5),
     [anon_sym_LT_PERCENT_PIPE_EQ_EQ] = ACTIONS(32773),
     [anon_sym_LT_PERCENT_DASH] = ACTIONS(32773),
+    [anon_sym_LT_PERCENT_TILDE] = ACTIONS(32773),
     [anon_sym_LT_PERCENT_POUND] = ACTIONS(32774),
     [anon_sym_LT_PERCENTgraphql] = ACTIONS(32775),
   },
@@ -277,12 +277,12 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][TOKEN_COUNT] = {
     [anon_sym_LT_PERCENT] = ACTIONS(4),
     [anon_sym_LT_PERCENT_] = ACTIONS(32772),
     [anon_sym_LT_PERCENT_PIPE] = ACTIONS(4),
-    [anon_sym_LT_PERCENT_TILDE] = ACTIONS(32772),
     [anon_sym_LT_PERCENT_EQ] = ACTIONS(5),
     [anon_sym_LT_PERCENT_EQ_EQ] = ACTIONS(32773),
     [anon_sym_LT_PERCENT_PIPE_EQ] = ACTIONS(5),
     [anon_sym_LT_PERCENT_PIPE_EQ_EQ] = ACTIONS(32773),
     [anon_sym_LT_PERCENT_DASH] = ACTIONS(32773),
+    [anon_sym_LT_PERCENT_TILDE] = ACTIONS(32773),
     [anon_sym_LT_PERCENT_POUND] = ACTIONS(32774),
     [anon_sym_LT_PERCENTgraphql] = ACTIONS(32775),
   },
@@ -293,12 +293,12 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][TOKEN_COUNT] = {
     [anon_sym_LT_PERCENT] = ACTIONS(9),
     [anon_sym_LT_PERCENT_] = ACTIONS(32777),
     [anon_sym_LT_PERCENT_PIPE] = ACTIONS(9),
-    [anon_sym_LT_PERCENT_TILDE] = ACTIONS(32777),
     [anon_sym_LT_PERCENT_EQ] = ACTIONS(9),
     [anon_sym_LT_PERCENT_EQ_EQ] = ACTIONS(32777),
     [anon_sym_LT_PERCENT_PIPE_EQ] = ACTIONS(9),
     [anon_sym_LT_PERCENT_PIPE_EQ_EQ] = ACTIONS(32777),
     [anon_sym_LT_PERCENT_DASH] = ACTIONS(32777),
+    [anon_sym_LT_PERCENT_TILDE] = ACTIONS(32777),
     [anon_sym_LT_PERCENT_POUND] = ACTIONS(32777),
     [anon_sym_LT_PERCENTgraphql] = ACTIONS(32777),
   },
@@ -309,12 +309,12 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][TOKEN_COUNT] = {
     [anon_sym_LT_PERCENT] = ACTIONS(10),
     [anon_sym_LT_PERCENT_] = ACTIONS(32778),
     [anon_sym_LT_PERCENT_PIPE] = ACTIONS(10),
-    [anon_sym_LT_PERCENT_TILDE] = ACTIONS(32778),
     [anon_sym_LT_PERCENT_EQ] = ACTIONS(10),
     [anon_sym_LT_PERCENT_EQ_EQ] = ACTIONS(32778),
     [anon_sym_LT_PERCENT_PIPE_EQ] = ACTIONS(10),
     [anon_sym_LT_PERCENT_PIPE_EQ_EQ] = ACTIONS(32778),
     [anon_sym_LT_PERCENT_DASH] = ACTIONS(32778),
+    [anon_sym_LT_PERCENT_TILDE] = ACTIONS(32778),
     [anon_sym_LT_PERCENT_POUND] = ACTIONS(32778),
     [anon_sym_LT_PERCENTgraphql] = ACTIONS(32778),
   },
@@ -325,12 +325,12 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][TOKEN_COUNT] = {
     [anon_sym_LT_PERCENT] = ACTIONS(12),
     [anon_sym_LT_PERCENT_] = ACTIONS(32780),
     [anon_sym_LT_PERCENT_PIPE] = ACTIONS(12),
-    [anon_sym_LT_PERCENT_TILDE] = ACTIONS(32780),
     [anon_sym_LT_PERCENT_EQ] = ACTIONS(12),
     [anon_sym_LT_PERCENT_EQ_EQ] = ACTIONS(32780),
     [anon_sym_LT_PERCENT_PIPE_EQ] = ACTIONS(12),
     [anon_sym_LT_PERCENT_PIPE_EQ_EQ] = ACTIONS(32780),
     [anon_sym_LT_PERCENT_DASH] = ACTIONS(32780),
+    [anon_sym_LT_PERCENT_TILDE] = ACTIONS(32780),
     [anon_sym_LT_PERCENT_POUND] = ACTIONS(32780),
     [anon_sym_LT_PERCENTgraphql] = ACTIONS(32780),
   },
@@ -355,12 +355,12 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][TOKEN_COUNT] = {
     [anon_sym_LT_PERCENT] = ACTIONS(16),
     [anon_sym_LT_PERCENT_] = ACTIONS(32784),
     [anon_sym_LT_PERCENT_PIPE] = ACTIONS(16),
-    [anon_sym_LT_PERCENT_TILDE] = ACTIONS(32784),
     [anon_sym_LT_PERCENT_EQ] = ACTIONS(16),
     [anon_sym_LT_PERCENT_EQ_EQ] = ACTIONS(32784),
     [anon_sym_LT_PERCENT_PIPE_EQ] = ACTIONS(16),
     [anon_sym_LT_PERCENT_PIPE_EQ_EQ] = ACTIONS(32784),
     [anon_sym_LT_PERCENT_DASH] = ACTIONS(32784),
+    [anon_sym_LT_PERCENT_TILDE] = ACTIONS(32784),
     [anon_sym_LT_PERCENT_POUND] = ACTIONS(32784),
     [anon_sym_LT_PERCENTgraphql] = ACTIONS(32784),
   },
@@ -379,12 +379,12 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][TOKEN_COUNT] = {
     [anon_sym_LT_PERCENT] = ACTIONS(19),
     [anon_sym_LT_PERCENT_] = ACTIONS(32787),
     [anon_sym_LT_PERCENT_PIPE] = ACTIONS(19),
-    [anon_sym_LT_PERCENT_TILDE] = ACTIONS(32787),
     [anon_sym_LT_PERCENT_EQ] = ACTIONS(19),
     [anon_sym_LT_PERCENT_EQ_EQ] = ACTIONS(32787),
     [anon_sym_LT_PERCENT_PIPE_EQ] = ACTIONS(19),
     [anon_sym_LT_PERCENT_PIPE_EQ_EQ] = ACTIONS(32787),
     [anon_sym_LT_PERCENT_DASH] = ACTIONS(32787),
+    [anon_sym_LT_PERCENT_TILDE] = ACTIONS(32787),
     [anon_sym_LT_PERCENT_POUND] = ACTIONS(32787),
     [anon_sym_LT_PERCENTgraphql] = ACTIONS(32787),
   },
@@ -398,30 +398,17 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][TOKEN_COUNT] = {
   },
   [STATE(12)] = {
     [ts_builtin_sym_end] = ACTIONS(32789),
-    [aux_sym_content_token1] = ACTIONS(21),
-    [anon_sym_LT_PERCENT_PERCENT] = ACTIONS(32789),
-    [anon_sym_LT_PERCENT] = ACTIONS(21),
-    [anon_sym_LT_PERCENT_] = ACTIONS(32789),
-    [anon_sym_LT_PERCENT_PIPE] = ACTIONS(21),
-    [anon_sym_LT_PERCENT_TILDE] = ACTIONS(32789),
-    [anon_sym_LT_PERCENT_EQ] = ACTIONS(21),
-    [anon_sym_LT_PERCENT_EQ_EQ] = ACTIONS(32789),
-    [anon_sym_LT_PERCENT_PIPE_EQ] = ACTIONS(21),
-    [anon_sym_LT_PERCENT_PIPE_EQ_EQ] = ACTIONS(32789),
-    [anon_sym_LT_PERCENT_DASH] = ACTIONS(32789),
-    [anon_sym_LT_PERCENT_POUND] = ACTIONS(32789),
-    [anon_sym_LT_PERCENTgraphql] = ACTIONS(32789),
   },
 };
 
 static const uint16_t ts_small_parse_table[] = {
   [0] =
-    13, 7, 2, 2, 2, 2, 2, 2, 6, 4, 
+    12, 7, 2, 2, 2, 2, 2, 2, 6, 4, 
   [10] =
     2686, 841, 0, 0, 0, 0, 
   [16] =
     42, 24576, 45, 0, 57, 0, 69, 32768, 72, 32768, 75, 32768, 78, 32768, 83, 24576, 
-    123, 32768, 153, 32768, 177, 32768, 196, 32768, 153, 32768, 
+    127, 32768, 157, 32768, 181, 32768, 200, 32768, 157, 32768, 
   [42] =
     1, 1, 12240, 
   [45] =
@@ -435,66 +422,66 @@ static const uint16_t ts_small_parse_table[] = {
   [75] =
     1, 28, 19, 
   [78] =
-    2, 21, 15, 28, 6, 
+    2, 21, 14, 28, 6, 
   [83] =
     1, 1, 4128, 
   [86] =
-    1, 0, 32790, 
+    0, 1, 20648, 
   [89] =
-    0, 1, 41128, 
-  [92] =
-    0, 2, 16721, 15, 
-  [96] =
-    2, 23, 89, 0, 32791, 92, 0, 
-  [103] =
-    1, 32792, 4, 9, 10, 11, 12, 
-  [110] =
-    6, 1, 17, 2, 32785, 9, 32793, 10, 32793, 11, 32793, 12, 32793, 
-  [123] =
+    0, 2, 41041, 15, 
+  [93] =
+    2, 22, 86, 0, 32790, 89, 0, 
+  [100] =
+    1, 32791, 4, 8, 9, 10, 11, 
+  [107] =
+    2, 24, 86, 0, 32792, 89, 0, 
+  [114] =
+    6, 1, 17, 2, 32785, 8, 32793, 9, 32793, 10, 32793, 11, 32793, 
+  [127] =
     2, 21, 20, 28, 6, 
-  [128] =
-    2, 26, 89, 0, 32794, 92, 0, 
-  [135] =
-    2, 27, 89, 0, 32795, 92, 0, 
-  [142] =
-    2, 28, 1, 1, 32796, 5, 2, 9, 10, 11, 12, 
-  [153] =
+  [132] =
+    2, 26, 86, 0, 32794, 89, 0, 
+  [139] =
+    2, 27, 86, 0, 32795, 89, 0, 
+  [146] =
+    2, 28, 1, 1, 32796, 5, 2, 8, 9, 10, 11, 
+  [157] =
     1, 28, 65535, 
-  [156] =
-    1, 32797, 4, 9, 10, 11, 12, 
-  [163] =
-    2, 30, 89, 0, 32798, 92, 0, 
-  [170] =
-    3, 1, 31, 2, 32799, 9, 32800, 
-  [177] =
+  [160] =
+    1, 32797, 4, 8, 9, 10, 11, 
+  [167] =
+    2, 30, 86, 0, 32798, 89, 0, 
+  [174] =
+    3, 1, 31, 2, 32799, 8, 32800, 
+  [181] =
     2, 21, 26, 28, 24, 
-  [182] =
-    2, 33, 89, 0, 32801, 92, 0, 
-  [189] =
-    3, 1, 34, 2, 32802, 9, 32782, 
-  [196] =
+  [186] =
+    2, 33, 86, 0, 32801, 89, 0, 
+  [193] =
+    3, 1, 34, 2, 32802, 8, 32782, 
+  [200] =
     1, 28, 25, 
-  [199] =
-    3, 1, 28, 2, 32796, 9, 32796, 
-  [206] =
-    1, 9, 32803, 
+  [203] =
+    3, 1, 28, 2, 32796, 8, 32796, 
+  [210] =
+    1, 8, 32803, 
 };
 
 static const uint32_t ts_small_parse_table_map[] = {
-  [SMALL_STATE(13)] = 2147483734,
-  [SMALL_STATE(14)] = 3221225568,
-  [SMALL_STATE(15)] = 103,
-  [SMALL_STATE(16)] = 2147483758,
-  [SMALL_STATE(17)] = 3221225600,
-  [SMALL_STATE(18)] = 3221225607,
-  [SMALL_STATE(19)] = 142,
-  [SMALL_STATE(20)] = 156,
-  [SMALL_STATE(21)] = 3221225635,
-  [SMALL_STATE(22)] = 2147483818,
-  [SMALL_STATE(23)] = 3221225654,
-  [SMALL_STATE(24)] = 2147483837,
-  [SMALL_STATE(25)] = 2147483847,
-  [SMALL_STATE(26)] = 2147483854,
+  [SMALL_STATE(13)] = 3221225565,
+  [SMALL_STATE(14)] = 100,
+  [SMALL_STATE(15)] = 3221225579,
+  [SMALL_STATE(16)] = 2147483762,
+  [SMALL_STATE(17)] = 3221225604,
+  [SMALL_STATE(18)] = 3221225611,
+  [SMALL_STATE(19)] = 146,
+  [SMALL_STATE(20)] = 160,
+  [SMALL_STATE(21)] = 3221225639,
+  [SMALL_STATE(22)] = 2147483822,
+  [SMALL_STATE(23)] = 3221225658,
+  [SMALL_STATE(24)] = 2147483841,
+  [SMALL_STATE(25)] = 2147483851,
+  [SMALL_STATE(26)] = 2147483858,
 };
 
 static const uint32_t ts_parse_actions[] = {
@@ -518,11 +505,11 @@ static const uint32_t ts_parse_actions[] = {
   [17] = ACTION_LIST(1) | SHIFT(6),
   [18] = ACTION_LIST(1) | SHIFT(10),
   [19] = ACTION_LIST(1) | REDUCE(50),
-  [20] = ACTION_LIST(1) | SHIFT(12),
-  [21] = ACTION_LIST(1) | REDUCE(52),
-  [22] = ACTION_LIST(1) | ACCEPT_INPUT(),
-  [23] = ACTION_LIST(1) | REDUCE(54),
-  [24] = ACTION_LIST(1) | SHIFT(14),
+  [20] = ACTION_LIST(1) | SHIFT(15),
+  [21] = ACTION_LIST(1) | ACCEPT_INPUT(),
+  [22] = ACTION_LIST(1) | REDUCE(52),
+  [23] = ACTION_LIST(1) | SHIFT(13),
+  [24] = ACTION_LIST(1) | REDUCE(54),
   [25] = ACTION_LIST(1) | SHIFT(17),
   [26] = ACTION_LIST(1) | REDUCE(56),
   [27] = ACTION_LIST(1) | REDUCE(58),
@@ -542,8 +529,8 @@ static const uint32_t ts_parse_actions[] = {
   [46] = REDUCE_RECORD(sym_code, 1, 0, 0),
   [48] = REDUCE_RECORD(sym_directive, 3, 0, 0),
   [50] = REDUCE_RECORD(sym_output_directive, 2, 0, 0),
-  [52] = REDUCE_RECORD(sym_directive, 2, 0, 0),
-  [54] = REDUCE_RECORD(sym_output_directive, 3, 0, 0),
+  [52] = REDUCE_RECORD(sym_output_directive, 3, 0, 0),
+  [54] = REDUCE_RECORD(sym_directive, 2, 0, 0),
   [56] = REDUCE_RECORD(sym_comment_directive, 2, 0, 0),
   [58] = REDUCE_RECORD(sym_comment_directive, 3, 0, 1),
   [60] = REDUCE_RECORD(aux_sym_code_repeat1, 2, 0, 0),

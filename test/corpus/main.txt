@@ -10,7 +10,7 @@ Directives
       <%|= x %>
       <%== x %>
       <%| end %>
-      <%~ end %>
+      <%~ it.html %>
     </div>
     <span>
       <% something() -%>
@@ -34,7 +34,7 @@ Directives
   (content)
   (directive (code))
   (content)
-  (directive (code))
+  (output_directive (code))
   (content)
   (directive (code))
   (content)
@@ -173,7 +173,7 @@ Empty directives
   (content)
   (output_directive)
   (content)
-  (directive)
+  (output_directive)
 )
 
 ==================

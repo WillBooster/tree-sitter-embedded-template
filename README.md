@@ -14,7 +14,8 @@ to its authors and contributors. This is not an official release of that project
 
 It parses templating languages such as ERB and EJS, in which scripting code is embedded in text with the delimiters
 `<%` and `%>`. This fork extends upstream's version 0.25.0 grammar with EJS output-tag whitespace slurping,
-trimming closers on comments, and the `=%>` closer on statements.
+trimming closers on comments, and the `=%>` closer on statements. Eta raw output tags such as `<%~ it.html %>`
+produce an `output_directive` node.
 It generates the parser with the
 [WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter) generator (ABI `0x5742000e`). The parser loads only
 with that fork's runtime ([willbooster-tree-sitter](https://crates.io/crates/willbooster-tree-sitter),
