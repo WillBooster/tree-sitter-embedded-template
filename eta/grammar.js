@@ -19,7 +19,8 @@ module.exports = grammar({
 
     code: ($) => repeat1(choice(/[^'"`/%_-]+|[%/_-]/, $._string, $._block_comment)),
 
-    _block_comment: () => seq('/*', repeat(choice(/[^*]+/, '*')), '*/'),
+    // Eta resumes scanning at the closing star, so the slash can also open the next comment.
+    _block_comment: () => seq('/*', repeat(choice(/[^*]+/, '*', '*/*')), '*/'),
 
     _string: () => choice(
       quotedString("'", /[^'\\\r\n]+/, /[^']+/),

@@ -31,3 +31,13 @@ A quote in a regex before a multiline argument preserves output tags
 ---
 
 (template (output_directive (code)) (content) (output_directive (code)))
+
+====================
+Multiplication immediately after an inline comment preserves the next tag
+:language(eta)
+====================
+<%~ 2/* scale */*3 // don't round
+    /* units: px */ %>px<%~ "!" %>
+---
+
+(template (output_directive (code)) (content) (output_directive (code)))
