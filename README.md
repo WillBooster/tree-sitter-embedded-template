@@ -74,7 +74,7 @@ const parser = new Parser();
 parser.setLanguage(await Language.load(grammar));
 ```
 
-For Eta, load `tree-sitter-eta.wasm` and use the node types in `eta/src/node-types.json`. The CLI selects this grammar for `.eta` files.
+For Eta, load `tree-sitter-eta.wasm` and use the node types in `eta/src/node-types.json`. From a checkout, run `script/tree-sitter parse --grammar-path eta file.eta`. The CLI can select Eta by file extension when its parser directories include this grammar.
 
 The package also ships `grammar.js` and the node types in `src/node-types.json`.
 
@@ -115,7 +115,7 @@ well (e.g. `script/tree-sitter parse --grammar-path . file.erb`).
 `bun run generate` records a fresh generation profile from the applicable `test/corpus` cases, then generates
 compact parser tables. It would also profile files tracked in `examples/`, but this repository tracks none: the
 directory holds only the clones `script/parse-examples` makes. The parser also embeds metadata from `tree-sitter.json`.
-After changing a grammar, `tree-sitter.json`, or a corpus case, regenerate and commit `src/`.
+After changing a grammar, `tree-sitter.json`, or a corpus case, run `bun run generate` and commit the changed files in `src/` and `eta/src/`.
 Profiles in `.tmp/generation-profiles/` are temporary and must not be committed. `bun run build-wasm`, `bun run build/ci`,
 and the release build regenerate the parsers before compiling them.
 
