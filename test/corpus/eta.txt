@@ -1,0 +1,43 @@
+====================
+Raw and escaped interpolation with opening whitespace control
+:language(eta)
+====================
+<%~ it.html %><%_ ~ "%>" -%><%- = it.name _%><% console.log(it.name) %><%~ `${it.format(`%>`)}` /* %> */ %>
+---
+
+(template
+  (output_directive (code))
+  (output_directive (code))
+  (output_directive (code))
+  (directive (code))
+  (output_directive (code)))
+
+====================
+Literal braces and backticks in a substitution preserve the next tag
+:language(eta)
+====================
+<%~ `${JSON.stringify({open: '{', tick: '`'})}` %>after<%~ it.text %>
+---
+
+(template (output_directive (code)) (content) (output_directive (code)))
+
+====================
+A quote in a regex before a multiline argument preserves output tags
+:language(eta)
+====================
+<%~ /'/.test(
+  'a'
+) %> after <%~ 1 %>
+---
+
+(template (output_directive (code)) (content) (output_directive (code)))
+
+====================
+Multiplication immediately after an inline comment preserves the next tag
+:language(eta)
+====================
+<%~ 2/* scale */*3 // don't round
+    /* units: px */ %>px<%~ "!" %>
+---
+
+(template (output_directive (code)) (content) (output_directive (code)))

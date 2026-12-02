@@ -14,7 +14,8 @@ to its authors and contributors. This is not an official release of that project
 
 It parses templating languages such as ERB and EJS, in which scripting code is embedded in text with the delimiters
 `<%` and `%>`. This fork extends upstream's version 0.25.0 grammar with EJS output-tag whitespace slurping,
-trimming closers on comments, and the `=%>` closer on statements.
+trimming closers on comments, and the `=%>` closer on statements. The Eta grammar parses `<%~ it.html %>` as raw output. In ERB
+and EJS, the same tilde belongs to the code inside a statement.
 It generates the parser with the
 [WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter) generator (ABI `0x5742000e`). The parser loads only
 with that fork's runtime ([willbooster-tree-sitter](https://crates.io/crates/willbooster-tree-sitter),
@@ -73,6 +74,8 @@ const parser = new Parser();
 parser.setLanguage(await Language.load(grammar));
 ```
 
+For Eta, load `tree-sitter-eta.wasm` and use the node types in `eta/src/node-types.json`. From a checkout, run `script/tree-sitter parse --grammar-path eta file.eta`. The CLI can select Eta by file extension when its parser directories include this grammar.
+
 The package also ships `grammar.js` and the node types in `src/node-types.json`.
 
 In Rust, depend on the [crate](https://crates.io/crates/willbooster-tree-sitter-embedded-template) and on
@@ -88,6 +91,8 @@ cargo add willbooster-tree-sitter-embedded-template --rename tree-sitter-embedde
 let mut parser = tree_sitter::Parser::new();
 parser.set_language(&tree_sitter_embedded_template::LANGUAGE.into())?;
 ```
+
+For Eta in Rust, select `tree_sitter_embedded_template::LANGUAGE_ETA`.
 
 ## Development
 
@@ -110,7 +115,7 @@ well (e.g. `script/tree-sitter parse --grammar-path . file.erb`).
 `bun run generate` records a fresh generation profile from the applicable `test/corpus` cases, then generates
 compact parser tables. It would also profile files tracked in `examples/`, but this repository tracks none: the
 directory holds only the clones `script/parse-examples` makes. The parser also embeds metadata from `tree-sitter.json`.
-After changing a grammar, `tree-sitter.json`, or a corpus case, regenerate and commit `src/`.
+After changing a grammar, `tree-sitter.json`, or a corpus case, run `bun run generate` and commit the changed files in `src/` and `eta/src/`.
 Profiles in `.tmp/generation-profiles/` are temporary and must not be committed. `bun run build-wasm`, `bun run build/ci`,
 and the release build regenerate the parsers before compiling them.
 
@@ -133,8 +138,8 @@ and the release build regenerate the parsers before compiling them.
 The tests and `script/parse-examples` compile the parser into `.tmp/tree-sitter-lib` rather than the CLI's cache shared
 by every checkout.
 
-CI also runs these tests on Linux arm64 and macOS, where the CLI compiles the parser natively, and fuzzes the parser
-with libFuzzer and sanitizers (`.github/workflows/robustness.yml`).
+CI also runs these tests on Linux arm64 and macOS, where the CLI compiles the parser natively, and uses libFuzzer with parser coverage from the pinned runtime.
+AddressSanitizer and UndefinedBehaviorSanitizer instrument the generated grammars and their harness (`.github/workflows/robustness.yml`).
 
 ### References
 

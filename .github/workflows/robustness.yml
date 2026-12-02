@@ -32,13 +32,14 @@ jobs:
       - run: bun run build/ci
       # Release builds regenerate src/ from all script/generate inputs. Detect committed output drift here,
       # including new untracked generated files, which git diff would otherwise miss.
-      - run: git add --intent-to-add -- src/ && git diff --exit-code -- src/
+      - run: git add --intent-to-add -- src/ eta/src/ && git diff --exit-code -- src/ eta/src/
       - run: bun run test/ci
-  # Runs the parser under libFuzzer with AddressSanitizer and UndefinedBehaviorSanitizer, seeded with the
-  # input of each corpus case. Every grammar change regenerates the parser, so it runs on every change. The parser
-  # runs on WillBooster/tree-sitter at the willbooster-tree-sitter version in Cargo.lock, the runtime the Rust tests
-  # use: the error recovery of upstream's runtime never ends on some inputs.
   fuzz:
+    strategy:
+      matrix:
+        grammar: ['.', 'eta']
+    env:
+      GRAMMAR_SRC: ${{ matrix.grammar }}/src
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
@@ -66,7 +67,7 @@ jobs:
       - name: Build the fuzzer
         run: |
           jq '.. | select((.type? == "STRING" or (.type? == "ALIAS" and .named? == false)) and .value? != "") | .value' \
-            src/grammar.json | grep -v '\\' | iconv -c -f UTF-8 -t ASCII//TRANSLIT > .tmp/fuzz-dict
+            "$GRAMMAR_SRC/grammar.json" | grep -v '\\' | iconv -c -f UTF-8 -t ASCII//TRANSLIT > .tmp/fuzz-dict
           cat > .tmp/ignorelist.ini << 'EOF'
           [nonnull-attribute]
           fun:tree_sitter_*_external_scanner_serialize
@@ -91,14 +92,13 @@ jobs:
             return 0;
           }
           EOF
-          # tree-sitter/fuzz-action builds upstream's runtime and calls upstream's 4-argument ts_parser_parse_string, so
-          # build the harness directly against WillBooster/tree-sitter, instrumenting only the grammar and not the runtime.
-          clang -std=c11 -Og -g -c -D_POSIX_C_SOURCE=200112L -D_DEFAULT_SOURCE -I.tmp/tree-sitter/lib/include \
+          # The generated parsers are tables. Their execution paths are in the pinned runtime.
+          clang -std=c11 -Og -g -c -fsanitize=fuzzer-no-link -D_POSIX_C_SOURCE=200112L -D_DEFAULT_SOURCE -I.tmp/tree-sitter/lib/include \
             -I.tmp/tree-sitter/lib/src .tmp/tree-sitter/lib/src/lib.c -o .tmp/tree-sitter.o
           clang -std=c11 -Og -g -fsanitize=fuzzer,address,undefined \
-            -fsanitize-ignorelist=.tmp/ignorelist.ini -I.tmp/tree-sitter/lib/include -Isrc \
-            -DTS_LANG="tree_sitter_$(jq -r .name src/grammar.json)" .tmp/fuzzer.c src/parser.c \
-            $(ls src/scanner.c 2> /dev/null) .tmp/tree-sitter.o -o .tmp/fuzzer
+            -fsanitize-ignorelist=.tmp/ignorelist.ini -I.tmp/tree-sitter/lib/include -I"$GRAMMAR_SRC" \
+            -DTS_LANG="tree_sitter_$(jq -r .name "$GRAMMAR_SRC/grammar.json")" .tmp/fuzzer.c "$GRAMMAR_SRC/parser.c" \
+            .tmp/tree-sitter.o -o .tmp/fuzzer
       - name: Fuzz
         run: |
           mkdir -p .tmp/fuzz-out .tmp/fuzz-artifacts
@@ -107,6 +107,6 @@ jobs:
       - uses: actions/upload-artifact@v7.0.2
         if: failure()
         with:
-          name: fuzzer-artifacts
+          name: fuzzer-artifacts-${{ strategy.job-index }}
           path: .tmp/fuzz-artifacts/
           retention-days: 7
