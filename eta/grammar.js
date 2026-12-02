@@ -15,11 +15,14 @@ module.exports = grammar({
 
     _block_comment: () => seq('/*', repeat(choice(/[^*]+/, '*')), '*/'),
 
-    _string: () => choice(
+    _string: ($) => choice(
       /'(?:[^'\\]|\\[\s\S])*'/,
       /"(?:[^"\\]|\\[\s\S])*"/,
-      templateLiteral(),
+      $._template_literal,
     ),
+
+    // Eta searches forward from a backtick for its first complete templateLitReg match.
+    _template_literal: () => seq(repeat(seq('`', optional(/[^`]+/))), templateLiteral()),
   },
 });
 

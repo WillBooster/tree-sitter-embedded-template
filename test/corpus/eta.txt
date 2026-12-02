@@ -11,3 +11,12 @@ Raw and escaped interpolation with opening whitespace control
   (output_directive (code))
   (directive (code))
   (output_directive (code)))
+
+====================
+Literal braces and backticks in a substitution preserve the next tag
+:language(eta)
+====================
+<%~ `${JSON.stringify({open: '{', tick: '`'})}` %>after<%~ it.text %>
+---
+
+(template (output_directive (code)) (content) (output_directive (code)))
