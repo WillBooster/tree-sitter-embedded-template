@@ -14,8 +14,8 @@ to its authors and contributors. This is not an official release of that project
 
 It parses templating languages such as ERB and EJS, in which scripting code is embedded in text with the delimiters
 `<%` and `%>`. This fork extends upstream's version 0.25.0 grammar with EJS output-tag whitespace slurping,
-trimming closers on comments, and the `=%>` closer on statements. Eta raw output tags such as `<%~ it.html %>`
-produce an `output_directive` node.
+trimming closers on comments, and the `=%>` closer on statements. The Eta grammar parses `<%~ it.html %>` as raw output. In ERB
+and EJS, the same tilde belongs to the code inside a statement.
 It generates the parser with the
 [WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter) generator (ABI `0x5742000e`). The parser loads only
 with that fork's runtime ([willbooster-tree-sitter](https://crates.io/crates/willbooster-tree-sitter),
@@ -74,6 +74,8 @@ const parser = new Parser();
 parser.setLanguage(await Language.load(grammar));
 ```
 
+For Eta, load `tree-sitter-eta.wasm` and use the node types in `eta/src/node-types.json`. The CLI selects this grammar for `.eta` files.
+
 The package also ships `grammar.js` and the node types in `src/node-types.json`.
 
 In Rust, depend on the [crate](https://crates.io/crates/willbooster-tree-sitter-embedded-template) and on
@@ -89,6 +91,8 @@ cargo add willbooster-tree-sitter-embedded-template --rename tree-sitter-embedde
 let mut parser = tree_sitter::Parser::new();
 parser.set_language(&tree_sitter_embedded_template::LANGUAGE.into())?;
 ```
+
+For Eta in Rust, select `tree_sitter_embedded_template::LANGUAGE_ETA`.
 
 ## Development
 

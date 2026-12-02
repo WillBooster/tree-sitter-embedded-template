@@ -26,11 +26,18 @@
 use tree_sitter_language::LanguageFn;
 
 unsafe extern "C" {
+    fn tree_sitter_eta() -> *const ();
     fn tree_sitter_embedded_template() -> *const ();
 }
 
 /// The tree-sitter [`LanguageFn`] for this grammar.
 pub const LANGUAGE: LanguageFn = unsafe { LanguageFn::from_raw(tree_sitter_embedded_template) };
+
+/// The tree-sitter language for Eta's default template syntax.
+pub const LANGUAGE_ETA: LanguageFn = unsafe { LanguageFn::from_raw(tree_sitter_eta) };
+
+/// Node types of the Eta grammar.
+pub const ETA_NODE_TYPES: &str = include_str!("../../eta/src/node-types.json");
 
 /// The content of the [`node-types.json`] file for this grammar.
 ///

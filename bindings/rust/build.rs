@@ -1,9 +1,6 @@
 fn main() {
-    let src_dir = std::path::Path::new("src");
-    println!("cargo:rerun-if-changed={}", src_dir.display());
-
     let mut c_config = cc::Build::new();
-    c_config.std("c11").include(src_dir);
+    c_config.std("c11").include("src");
 
     #[cfg(target_env = "msvc")]
     c_config.flag("-utf-8");
@@ -18,12 +15,9 @@ fn main() {
         c_config.include(&wasm_headers);
     }
 
-    let parser_path = src_dir.join("parser.c");
-    c_config.file(&parser_path);
-
-    let scanner_path = src_dir.join("scanner.c");
-    if scanner_path.exists() {
-        c_config.file(&scanner_path);
+    for src_dir in ["src", "eta/src"] {
+        println!("cargo:rerun-if-changed={src_dir}");
+        c_config.file(std::path::Path::new(src_dir).join("parser.c"));
     }
 
     c_config.compile("tree-sitter-embedded-template");

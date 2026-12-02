@@ -1,5 +1,6 @@
 ====================
 Directives
+:language(embedded-template)
 ====================
 
 <div>
@@ -10,7 +11,7 @@ Directives
       <%|= x %>
       <%== x %>
       <%| end %>
-      <%~ it.html %>
+      <%~mask; audit(mask) %>
     </div>
     <span>
       <% something() -%>
@@ -34,7 +35,7 @@ Directives
   (content)
   (directive (code))
   (content)
-  (output_directive (code))
+  (directive (code))
   (content)
   (directive (code))
   (content)
@@ -43,6 +44,7 @@ Directives
 
 ===============================
 Escaped directive start strings
+:language(embedded-template)
 ===============================
 
 This "<%%" is not a directive
@@ -53,6 +55,7 @@ This "<%%" is not a directive
 
 ===============================
 Comment directives
+:language(embedded-template)
 ===============================
 
 <span><%# a comment %></span>
@@ -66,6 +69,7 @@ Comment directives
 
 ===============================
 Underscores in code
+:language(embedded-template)
 ===============================
 
 <div>
@@ -81,6 +85,7 @@ Underscores in code
 
 ===============================
 Empty directive
+:language(embedded-template)
 ===============================
 
 <% %>
@@ -98,6 +103,7 @@ Empty directive
 
 ===============================
 Empty comment
+:language(embedded-template)
 ===============================
 
 <%#%>
@@ -111,6 +117,7 @@ Empty comment
 
 ===============================
 Empty directives
+:language(embedded-template)
 ===============================
 
 <%%>
@@ -173,11 +180,12 @@ Empty directives
   (content)
   (output_directive)
   (content)
-  (output_directive)
+  (directive (code))
 )
 
 ==================
 Output directives with whitespace-slurping closers
+:language(embedded-template)
 ==================
 <%=_%><%-_%>
 

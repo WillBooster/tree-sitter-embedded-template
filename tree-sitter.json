@@ -32,6 +32,13 @@
       "path": ".",
       "file-types": ["ep"],
       "injection-regex": "ep"
+    },
+    {
+      "name": "eta",
+      "camelcase": "Eta",
+      "scope": "text.html.eta",
+      "path": "eta",
+      "file-types": ["eta"]
     }
   ],
   "metadata": {
