@@ -29,7 +29,9 @@ test('keeps trimming markers outside comment and statement bodies', async () => 
   parser.setLanguage(
     await Language.load(path.resolve(import.meta.dirname, '../../tree-sitter-embedded_template.wasm'))
   );
-  const tree = parser.parse('<%# first -%>text<%# second _%><%# third =%><% value = 7 =%><%= value %>');
+  const tree = parser.parse(
+    '<%# first -%>text<%# second _%><%# third =%><% value = 7 =%><%= value %><%~mask; audit(mask) %>'
+  );
   try {
     expect(tree?.rootNode.hasError).toBe(false);
     expect(
@@ -45,6 +47,7 @@ test('keeps trimming markers outside comment and statement bodies', async () => 
       ['comment_directive', [' third '], '=%>'],
       ['directive', [' value = 7 '], '=%>'],
       ['output_directive', [' value '], '%>'],
+      ['directive', ['~mask; audit(mask) '], '%>'],
     ]);
   } finally {
     tree?.delete();
