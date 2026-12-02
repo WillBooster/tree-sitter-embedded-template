@@ -15,14 +15,21 @@ module.exports = grammar({
 
     _block_comment: () => seq('/*', repeat(choice(/[^*]+/, '*')), '*/'),
 
-    _string: ($) => choice(
+    _string: () => choice(
       /'(?:[^'\\]|\\[\s\S])*'/,
       /"(?:[^"\\]|\\[\s\S])*"/,
-      seq('`', repeat(choice(/[^`\\$]+/, /\\[\s\S]/, '$', seq('${', $._expression, '}'))), '`'),
+      templateLiteral(),
     ),
-
-    _expression: ($) => repeat1(choice(
-      /[^{}]+/, seq('{', optional($._expression), '}'),
-    )),
   },
 });
+
+function templateLiteral() {
+  const escaped = /\\[\s\S]/;
+  // Eta's templateLitReg permits opening braces inside its innermost group.
+  const substitution = /\{(?:[^{}]|\{(?:[^{}]|\{[^}]*\})*\})*\}/;
+  return token(seq(
+    '`',
+    repeat(choice(/[^`\\$]+/, escaped, seq(/\$+/, choice(/[^`\\${]/, escaped, substitution)))),
+    /\$*`/,
+  ));
+}
