@@ -7,7 +7,6 @@
 #endif
 
 #define TS_GENERATION_PROFILED 1
-#define LANGUAGE_VERSION 0x5742000e
 #define STATE_COUNT 27
 #define LARGE_STATE_COUNT 13
 #define LEX_STATE_COUNT 42
@@ -214,18 +213,6 @@ static const uint16_t ts_lex_table[] = {
   21, 15, 23, 0, 22, 0, 22, 15, 23, 29, 22, 15, 23, 0, 22, 15, 
   65535, 0, 65535, 0, 65535, 0, 65535, 0, 65535, 0, 65535, 0, 65535, 0, 65535, 0, 
   65535, 0, 65535, 0, 
-};
-
-static const TSLexerMode ts_lex_modes[] = {
-  [0] = {.lex_state = 0, .lex_state_after_extra = 0, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
-  [1] = {.lex_state = 1, .lex_state_after_extra = 1, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
-  [2] = {.lex_state = 2, .lex_state_after_extra = 2, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
-  [3] = {.lex_state = 3, .lex_state_after_extra = 3, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
-};
-
-static const uint8_t ts_lex_mode_ids[STATE_COUNT] = {
-  0, 1, 1, 1, 1, 1, 2, 0, 1, 2, 1, 2, 0, 1, 0, 1, 
-  2, 1, 1, 2, 0, 1, 3, 1, 3, 3, 0, 
 };
 
 static const uint16_t ts_parse_table[LARGE_STATE_COUNT][TOKEN_COUNT] = {
@@ -472,6 +459,18 @@ static const uint32_t ts_small_parse_table_map[] = {
   [SMALL_STATE(26)] = 2147483858,
 };
 
+static const TSLexerMode ts_lex_modes[] = {
+  [0] = {.lex_state = 0, .lex_state_after_extra = 0, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
+  [1] = {.lex_state = 1, .lex_state_after_extra = 1, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
+  [2] = {.lex_state = 2, .lex_state_after_extra = 2, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
+  [3] = {.lex_state = 3, .lex_state_after_extra = 3, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
+};
+
+static const uint8_t ts_lex_mode_ids[STATE_COUNT] = {
+  0, 1, 1, 1, 1, 1, 2, 0, 1, 2, 1, 2, 0, 1, 0, 1, 
+  2, 1, 1, 2, 0, 1, 3, 1, 3, 3, 0, 
+};
+
 static const uint32_t ts_parse_actions[] = {
   [0] = ACTION_LIST(0),
   [1] = ACTION_LIST(1) | RECOVER(),
@@ -526,6 +525,7 @@ static const uint32_t ts_parse_actions[] = {
   [64] = REDUCE_RECORD(sym_graphql_directive, 3, 0, 0),
 };
 
+#define LANGUAGE_VERSION 0x5742000e
 #ifdef __cplusplus
 extern "C" {
 #endif
