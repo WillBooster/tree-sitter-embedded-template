@@ -7,7 +7,6 @@
 #endif
 
 #define TS_GENERATION_PROFILED 1
-#define LANGUAGE_VERSION 0x5742000e
 #define STATE_COUNT 35
 #define LARGE_STATE_COUNT 14
 #define LEX_STATE_COUNT 53
@@ -254,22 +253,6 @@ static const uint16_t ts_lex_table[] = {
   65535, 0, 65535, 0, 65535, 0, 65535, 0, 65535, 0, 65535, 0, 
 };
 
-static const TSLexerMode ts_lex_modes[] = {
-  [0] = {.lex_state = 0, .lex_state_after_extra = 0, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
-  [1] = {.lex_state = 2, .lex_state_after_extra = 2, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
-  [2] = {.lex_state = 1, .lex_state_after_extra = 1, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
-  [3] = {.lex_state = 3, .lex_state_after_extra = 3, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
-  [4] = {.lex_state = 4, .lex_state_after_extra = 4, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
-  [5] = {.lex_state = 5, .lex_state_after_extra = 5, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
-  [6] = {.lex_state = 7, .lex_state_after_extra = 7, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
-};
-
-static const uint8_t ts_lex_mode_ids[STATE_COUNT] = {
-  0, 1, 2, 2, 1, 2, 1, 1, 0, 3, 3, 0, 1, 2, 2, 3, 
-  2, 1, 4, 0, 0, 0, 5, 0, 0, 2, 1, 1, 1, 0, 6, 0, 
-  0, 0, 0, 
-};
-
 static const uint16_t ts_parse_table[LARGE_STATE_COUNT][TOKEN_COUNT] = {
   [STATE(0)] = {
     [ts_builtin_sym_end] = ACTIONS(1),
@@ -505,6 +488,22 @@ static const uint32_t ts_small_parse_table_map[] = {
   [SMALL_STATE(34)] = 2147483938,
 };
 
+static const TSLexerMode ts_lex_modes[] = {
+  [0] = {.lex_state = 0, .lex_state_after_extra = 0, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
+  [1] = {.lex_state = 2, .lex_state_after_extra = 2, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
+  [2] = {.lex_state = 1, .lex_state_after_extra = 1, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
+  [3] = {.lex_state = 3, .lex_state_after_extra = 3, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
+  [4] = {.lex_state = 4, .lex_state_after_extra = 4, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
+  [5] = {.lex_state = 5, .lex_state_after_extra = 5, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
+  [6] = {.lex_state = 7, .lex_state_after_extra = 7, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
+};
+
+static const uint8_t ts_lex_mode_ids[STATE_COUNT] = {
+  0, 1, 2, 2, 1, 2, 1, 1, 0, 3, 3, 0, 1, 2, 2, 3, 
+  2, 1, 4, 0, 0, 0, 5, 0, 0, 2, 1, 1, 1, 0, 6, 0, 
+  0, 0, 0, 
+};
+
 static const uint32_t ts_parse_actions[] = {
   [0] = ACTION_LIST(0),
   [1] = ACTION_LIST(1) | RECOVER(),
@@ -575,6 +574,7 @@ static const uint32_t ts_parse_actions[] = {
   [86] = REDUCE_RECORD(aux_sym__string_repeat2, 2, 0, 0),
 };
 
+#define LANGUAGE_VERSION 0x5742000e
 #ifdef __cplusplus
 extern "C" {
 #endif
