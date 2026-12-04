@@ -20,7 +20,7 @@ It generates the parser with the
 [WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter) generator (ABI `0x5742000e`). The parser loads only
 with that fork's runtime ([willbooster-tree-sitter](https://crates.io/crates/willbooster-tree-sitter),
 [@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter)); upstream's runtime rejects it.
-This package supports versions 26.3.0 through 28.x and is tested with 27.0.0.
+This package supports versions 26.3.0 through 28.x and is tested with 28.0.0.
 
 ## Support Scope
 
