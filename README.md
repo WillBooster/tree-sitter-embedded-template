@@ -20,7 +20,7 @@ It generates the parser with the
 [WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter) generator (ABI `0x5742000e`). The parser loads only
 with that fork's runtime ([willbooster-tree-sitter](https://crates.io/crates/willbooster-tree-sitter),
 [@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter)); upstream's runtime rejects it.
-This package supports versions 26.3.0 through 27.x and is tested with 27.0.0.
+This package supports versions 26.3.0 through 28.x and is tested with 28.0.0.
 
 ## Support Scope
 
@@ -34,7 +34,7 @@ new major versions.
 ## Usage
 
 The npm package ships `tree-sitter-embedded_template.wasm` for
-[@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter) version 26.3.0 through 27.x, which runs in Node.js, Bun, browsers, and Cloudflare Workers.
+[@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter) version 26.3.0 through 28.x, which runs in Node.js, Bun, browsers, and Cloudflare Workers.
 In Node.js and Bun, load the grammar from its path:
 
 ```js
@@ -85,7 +85,7 @@ In Rust, depend on the [crate](https://crates.io/crates/willbooster-tree-sitter-
 fuzzed with:
 
 ```sh
-cargo add willbooster-tree-sitter@27.0.0 --rename tree-sitter
+cargo add willbooster-tree-sitter@28.0.0 --rename tree-sitter
 cargo add willbooster-tree-sitter-embedded-template --rename tree-sitter-embedded-template
 ```
 
