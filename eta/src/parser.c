@@ -8,7 +8,7 @@
 
 #define TS_GENERATION_PROFILED 1
 #define STATE_COUNT 35
-#define LARGE_STATE_COUNT 14
+#define LARGE_STATE_COUNT 2
 #define LEX_STATE_COUNT 53
 #define SYMBOL_COUNT 36
 #define ALIAS_COUNT 0
@@ -278,102 +278,6 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][TOKEN_COUNT] = {
     [aux_sym_output_directive_token1] = ACTIONS(32772),
     [aux_sym_content_token1] = ACTIONS(5),
   },
-  [STATE(2)] = {
-    [anon_sym_PERCENT_GT] = ACTIONS(32774),
-    [anon_sym_DASH_PERCENT_GT] = ACTIONS(32774),
-    [anon_sym__PERCENT_GT] = ACTIONS(32774),
-    [aux_sym_code_token1] = ACTIONS(7),
-    [anon_sym_SLASH_STAR] = ACTIONS(32776),
-    [anon_sym_SQUOTE] = ACTIONS(9),
-    [aux_sym__string_token2] = ACTIONS(32775),
-    [anon_sym_DQUOTE] = ACTIONS(10),
-    [aux_sym__string_token4] = ACTIONS(32775),
-    [anon_sym_BQUOTE] = ACTIONS(11),
-    [aux_sym__string_token6] = ACTIONS(32775),
-  },
-  [STATE(3)] = {
-    [anon_sym_PERCENT_GT] = ACTIONS(32780),
-    [anon_sym_DASH_PERCENT_GT] = ACTIONS(32780),
-    [anon_sym__PERCENT_GT] = ACTIONS(32780),
-    [aux_sym_code_token1] = ACTIONS(12),
-    [anon_sym_SLASH_STAR] = ACTIONS(32780),
-    [anon_sym_SQUOTE] = ACTIONS(12),
-    [aux_sym__string_token2] = ACTIONS(32780),
-    [anon_sym_DQUOTE] = ACTIONS(12),
-    [aux_sym__string_token4] = ACTIONS(32780),
-    [anon_sym_BQUOTE] = ACTIONS(12),
-    [aux_sym__string_token6] = ACTIONS(32780),
-  },
-  [STATE(4)] = {
-    [ts_builtin_sym_end] = ACTIONS(32781),
-    [aux_sym_directive_token1] = ACTIONS(3),
-    [aux_sym_output_directive_token1] = ACTIONS(32772),
-    [aux_sym_content_token1] = ACTIONS(5),
-  },
-  [STATE(5)] = {
-    [anon_sym_PERCENT_GT] = ACTIONS(32782),
-    [anon_sym_DASH_PERCENT_GT] = ACTIONS(32782),
-    [anon_sym__PERCENT_GT] = ACTIONS(32782),
-    [aux_sym_code_token1] = ACTIONS(15),
-    [anon_sym_SLASH_STAR] = ACTIONS(32776),
-    [anon_sym_SQUOTE] = ACTIONS(9),
-    [aux_sym__string_token2] = ACTIONS(32783),
-    [anon_sym_DQUOTE] = ACTIONS(10),
-    [aux_sym__string_token4] = ACTIONS(32783),
-    [anon_sym_BQUOTE] = ACTIONS(11),
-    [aux_sym__string_token6] = ACTIONS(32783),
-  },
-  [STATE(6)] = {
-    [ts_builtin_sym_end] = ACTIONS(32784),
-    [aux_sym_directive_token1] = ACTIONS(16),
-    [aux_sym_output_directive_token1] = ACTIONS(32784),
-    [aux_sym_content_token1] = ACTIONS(16),
-  },
-  [STATE(7)] = {
-    [ts_builtin_sym_end] = ACTIONS(32785),
-    [aux_sym_directive_token1] = ACTIONS(17),
-    [aux_sym_output_directive_token1] = ACTIONS(32785),
-    [aux_sym_content_token1] = ACTIONS(17),
-  },
-  [STATE(8)] = {
-    [anon_sym_PERCENT_GT] = ACTIONS(32786),
-    [anon_sym_DASH_PERCENT_GT] = ACTIONS(32786),
-    [anon_sym__PERCENT_GT] = ACTIONS(32786),
-  },
-  [STATE(9)] = {
-    [aux_sym__block_comment_token1] = ACTIONS(32787),
-    [anon_sym_STAR] = ACTIONS(19),
-    [anon_sym_STAR_SLASH_STAR] = ACTIONS(32787),
-    [anon_sym_STAR_SLASH] = ACTIONS(20),
-  },
-  [STATE(10)] = {
-    [aux_sym__block_comment_token1] = ACTIONS(32789),
-    [anon_sym_STAR] = ACTIONS(21),
-    [anon_sym_STAR_SLASH_STAR] = ACTIONS(32789),
-    [anon_sym_STAR_SLASH] = ACTIONS(21),
-  },
-  [STATE(11)] = {
-    [ts_builtin_sym_end] = ACTIONS(32790),
-  },
-  [STATE(12)] = {
-    [ts_builtin_sym_end] = ACTIONS(32791),
-    [aux_sym_directive_token1] = ACTIONS(23),
-    [aux_sym_output_directive_token1] = ACTIONS(32791),
-    [aux_sym_content_token1] = ACTIONS(24),
-  },
-  [STATE(13)] = {
-    [anon_sym_PERCENT_GT] = ACTIONS(32793),
-    [anon_sym_DASH_PERCENT_GT] = ACTIONS(32793),
-    [anon_sym__PERCENT_GT] = ACTIONS(32793),
-    [aux_sym_code_token1] = ACTIONS(25),
-    [anon_sym_SLASH_STAR] = ACTIONS(32793),
-    [anon_sym_SQUOTE] = ACTIONS(25),
-    [aux_sym__string_token2] = ACTIONS(32793),
-    [anon_sym_DQUOTE] = ACTIONS(25),
-    [aux_sym__string_token4] = ACTIONS(32793),
-    [anon_sym_BQUOTE] = ACTIONS(25),
-    [aux_sym__string_token6] = ACTIONS(32793),
-  },
 };
 
 static const uint16_t ts_small_parse_table[] = {
@@ -382,110 +286,148 @@ static const uint16_t ts_small_parse_table[] = {
   [14] =
     38526, 42257, 3, 0, 0, 0, 
   [20] =
-    56, 24576, 59, 32768, 72, 32768, 85, 0, 95, 24576, 99, 0, 109, 32768, 112, 32768, 
-    115, 32768, 142, 24576, 168, 32768, 209, 32768, 235, 32768, 254, 32768, 280, 32768, 295, 32768, 
-    298, 32768, 301, 32768, 
+    56, 24576, 82, 32768, 110, 32768, 132, 0, 165, 24576, 178, 0, 212, 32768, 224, 32768, 
+    239, 32768, 265, 24576, 291, 32768, 332, 32768, 358, 32768, 377, 32768, 403, 32768, 418, 32768, 
+    421, 32768, 424, 32768, 
   [56] =
     1, 1, 25536, 
   [59] =
+    11, 2, 32774, 3, 32774, 4, 32774, 7, 7, 8, 32776, 13, 9, 15, 32775, 16, 
+    10, 18, 32775, 19, 11, 21, 32775, 
+  [82] =
     6, 27, 3, 28, 3, 31, 3, 33, 20, 34, 29, 35, 24, 
-  [72] =
-    6, 27, 65535, 28, 65535, 31, 65535, 33, 20, 34, 29, 35, 24, 
-  [85] =
-    2, 12, 1, 30, 6, 4, 23, 24, 25, 29, 
   [95] =
-    1, 2, 39936, 14, 
-  [99] =
-    2, 12, 1, 30, 65535, 4, 23, 24, 25, 29, 
-  [109] =
-    1, 32, 10, 
-  [112] =
-    1, 32, 65535, 
-  [115] =
-    1, 30, 26, 
-  [118] =
     0, 2, 8320, 9, 
-  [122] =
+  [99] =
     0, 2, 33052, 36, 
-  [126] =
-    2, 26, 118, 0, 32794, 122, 0, 
-  [133] =
-    4, 9, 32795, 10, 27, 11, 32795, 12, 28, 
+  [103] =
+    2, 12, 95, 0, 32780, 99, 0, 
+  [110] =
+    6, 27, 65535, 28, 65535, 31, 65535, 33, 20, 34, 29, 35, 24, 
+  [123] =
+    4, 0, 32781, 1, 3, 5, 32772, 6, 5, 
+  [132] =
+    2, 12, 1, 30, 6, 4, 23, 24, 25, 29, 
   [142] =
+    11, 2, 32782, 3, 32782, 4, 32782, 7, 15, 8, 32776, 13, 9, 15, 32783, 16, 
+    10, 18, 32783, 19, 11, 21, 32783, 
+  [165] =
+    1, 2, 39936, 14, 
+  [169] =
+    4, 0, 32784, 1, 16, 5, 32784, 6, 16, 
+  [178] =
+    2, 12, 1, 30, 65535, 4, 23, 24, 25, 29, 
+  [188] =
+    4, 0, 32785, 1, 17, 5, 32785, 6, 17, 
+  [197] =
+    1, 32786, 3, 2, 3, 4, 
+  [203] =
+    4, 9, 32787, 10, 19, 11, 32787, 12, 20, 
+  [212] =
+    1, 32, 10, 
+  [215] =
+    4, 9, 32789, 10, 21, 11, 32789, 12, 21, 
+  [224] =
+    1, 32, 65535, 
+  [227] =
+    1, 0, 32790, 
+  [230] =
+    4, 0, 32791, 1, 23, 5, 32791, 6, 24, 
+  [239] =
+    1, 30, 26, 
+  [242] =
+    2, 25, 95, 0, 32793, 99, 0, 
+  [249] =
+    2, 26, 95, 0, 32794, 99, 0, 
+  [256] =
+    4, 9, 32795, 10, 27, 11, 32795, 12, 28, 
+  [265] =
     2, 1, 1, 
-  [145] =
+  [268] =
     11, 2, 32797, 3, 32797, 4, 32797, 7, 15, 8, 32776, 13, 9, 15, 32783, 16, 
     10, 18, 32783, 19, 11, 21, 32783, 
-  [168] =
+  [291] =
     7, 26, 21, 27, 2, 28, 2, 31, 2, 33, 20, 34, 29, 35, 24, 
-  [183] =
+  [306] =
     4, 0, 32798, 1, 30, 5, 32798, 6, 30, 
-  [192] =
+  [315] =
     3, 13, 31, 14, 32800, 15, 32799, 
-  [199] =
+  [322] =
     2, 13, 33, 15, 32801, 
-  [204] =
+  [327] =
     2, 13, 9, 15, 32802, 
-  [209] =
+  [332] =
     1, 33, 32, 
-  [212] =
+  [335] =
     1, 32803, 3, 2, 3, 4, 
-  [218] =
+  [341] =
     3, 19, 36, 20, 32805, 21, 32804, 
-  [225] =
+  [348] =
     2, 19, 38, 21, 32806, 
-  [230] =
+  [353] =
     2, 19, 11, 21, 32802, 
-  [235] =
+  [358] =
     1, 35, 33, 
-  [238] =
-    2, 39, 118, 0, 32807, 122, 0, 
-  [245] =
+  [361] =
+    2, 39, 95, 0, 32807, 99, 0, 
+  [368] =
     4, 0, 32808, 1, 40, 5, 32808, 6, 40, 
-  [254] =
+  [377] =
     1, 30, 65535, 
-  [257] =
+  [380] =
     4, 0, 32809, 1, 41, 5, 32809, 6, 41, 
-  [266] =
+  [389] =
     4, 0, 32810, 1, 42, 5, 32810, 6, 42, 
-  [275] =
+  [398] =
     2, 16, 10, 18, 32802, 
-  [280] =
+  [403] =
     1, 34, 31, 
-  [283] =
+  [406] =
     3, 16, 43, 17, 32812, 18, 32811, 
-  [290] =
+  [413] =
     2, 16, 45, 18, 32813, 
-  [295] =
+  [418] =
     1, 34, 65535, 
-  [298] =
+  [421] =
     1, 33, 65535, 
-  [301] =
+  [424] =
     1, 35, 65535, 
 };
 
 static const uint32_t ts_small_parse_table_map[] = {
-  [SMALL_STATE(14)] = 3221225598,
-  [SMALL_STATE(15)] = 2147483781,
-  [SMALL_STATE(16)] = 2147483793,
-  [SMALL_STATE(17)] = 2147483831,
-  [SMALL_STATE(18)] = 2147483840,
-  [SMALL_STATE(19)] = 2147483847,
-  [SMALL_STATE(20)] = 2147483852,
-  [SMALL_STATE(21)] = 212,
-  [SMALL_STATE(22)] = 2147483866,
-  [SMALL_STATE(23)] = 2147483873,
-  [SMALL_STATE(24)] = 2147483878,
-  [SMALL_STATE(25)] = 3221225710,
-  [SMALL_STATE(26)] = 2147483893,
-  [SMALL_STATE(27)] = 2147483905,
-  [SMALL_STATE(28)] = 2147483914,
-  [SMALL_STATE(29)] = 2147483923,
-  [SMALL_STATE(30)] = 2147483931,
-  [SMALL_STATE(31)] = 2147483938,
-  [SMALL_STATE(32)] = 2147483847,
-  [SMALL_STATE(33)] = 2147483873,
-  [SMALL_STATE(34)] = 2147483938,
+  [SMALL_STATE(2)] = 2147483707,
+  [SMALL_STATE(3)] = 3221225575,
+  [SMALL_STATE(4)] = 2147483771,
+  [SMALL_STATE(5)] = 2147483790,
+  [SMALL_STATE(6)] = 2147483817,
+  [SMALL_STATE(7)] = 2147483836,
+  [SMALL_STATE(8)] = 197,
+  [SMALL_STATE(9)] = 2147483851,
+  [SMALL_STATE(10)] = 2147483863,
+  [SMALL_STATE(11)] = 2147483875,
+  [SMALL_STATE(12)] = 2147483878,
+  [SMALL_STATE(13)] = 3221225714,
+  [SMALL_STATE(14)] = 3221225721,
+  [SMALL_STATE(15)] = 2147483904,
+  [SMALL_STATE(16)] = 2147483916,
+  [SMALL_STATE(17)] = 2147483954,
+  [SMALL_STATE(18)] = 2147483963,
+  [SMALL_STATE(19)] = 2147483970,
+  [SMALL_STATE(20)] = 2147483975,
+  [SMALL_STATE(21)] = 335,
+  [SMALL_STATE(22)] = 2147483989,
+  [SMALL_STATE(23)] = 2147483996,
+  [SMALL_STATE(24)] = 2147484001,
+  [SMALL_STATE(25)] = 3221225833,
+  [SMALL_STATE(26)] = 2147484016,
+  [SMALL_STATE(27)] = 2147484028,
+  [SMALL_STATE(28)] = 2147484037,
+  [SMALL_STATE(29)] = 2147484046,
+  [SMALL_STATE(30)] = 2147484054,
+  [SMALL_STATE(31)] = 2147484061,
+  [SMALL_STATE(32)] = 2147483970,
+  [SMALL_STATE(33)] = 2147483996,
+  [SMALL_STATE(34)] = 2147484061,
 };
 
 static const TSLexerMode ts_lex_modes[] = {
