@@ -17,10 +17,10 @@ It parses templating languages such as ERB and EJS, in which scripting code is e
 trimming closers on comments, and the `=%>` closer on statements. The Eta grammar parses `<%~ it.html %>` as raw output. In ERB
 and EJS, the same tilde belongs to the code inside a statement.
 It generates the parser with the
-[WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter) generator (ABI `0x5742000e`). The parser loads only
+[WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter) generator (ABI `0x57420015`). The parser loads only
 with that fork's runtime ([willbooster-tree-sitter](https://crates.io/crates/willbooster-tree-sitter),
 [@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter)); upstream's runtime rejects it.
-This package supports versions 26.3.0 through 28.x or 33.3.1 through 33.x and is tested with 33.3.1.
+This package supports versions 33.4.0 through 33.x and is tested with 33.4.0.
 
 ## Support Scope
 
@@ -34,7 +34,7 @@ new major versions.
 ## Usage
 
 The npm package ships `tree-sitter-embedded_template.wasm` for
-[@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter) version 26.3.0 through 28.x or 33.3.1 through 33.x, which runs in Node.js, Bun, browsers, and Cloudflare Workers.
+[@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter) version 33.4.0 through 33.x, which runs in Node.js, Bun, browsers, and Cloudflare Workers.
 In Node.js and Bun, load the grammar from its path:
 
 ```js
@@ -85,7 +85,7 @@ In Rust, depend on the [crate](https://crates.io/crates/willbooster-tree-sitter-
 fuzzed with:
 
 ```sh
-cargo add willbooster-tree-sitter@33.3.1 --rename tree-sitter
+cargo add willbooster-tree-sitter@33.4.0 --rename tree-sitter
 cargo add willbooster-tree-sitter-embedded-template --rename tree-sitter-embedded-template
 ```
 
