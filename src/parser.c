@@ -437,7 +437,7 @@ static const uint32_t ts_parse_actions[] = {
   [64] = REDUCE_RECORD(sym_graphql_directive, 3, 0, 0),
 };
 
-#define LANGUAGE_VERSION 0x5742000e
+#define LANGUAGE_VERSION 0x57420015
 #ifdef __cplusplus
 extern "C" {
 #endif

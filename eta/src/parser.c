@@ -516,7 +516,7 @@ static const uint32_t ts_parse_actions[] = {
   [86] = REDUCE_RECORD(aux_sym__string_repeat2, 2, 0, 0),
 };
 
-#define LANGUAGE_VERSION 0x5742000e
+#define LANGUAGE_VERSION 0x57420015
 #ifdef __cplusplus
 extern "C" {
 #endif
