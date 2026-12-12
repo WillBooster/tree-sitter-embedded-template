@@ -140,7 +140,7 @@ and the release build regenerate the parsers before compiling them.
 The tests and `script/parse-examples` compile the parser into `.tmp/tree-sitter-lib` rather than the CLI's cache shared
 by every checkout.
 
-CI also runs these tests on Linux arm64 and macOS, where the CLI compiles the parser natively, and uses libFuzzer with parser coverage from the pinned runtime.
+CI also runs these tests on Linux arm64, where the CLI compiles the parser natively, and uses libFuzzer with parser coverage from the pinned runtime.
 AddressSanitizer and UndefinedBehaviorSanitizer instrument the generated grammars and their harness (`.github/workflows/robustness.yml`).
 
 ### References
