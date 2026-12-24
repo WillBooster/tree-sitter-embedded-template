@@ -17,7 +17,6 @@ module.exports = grammar({
       $.directive,
       $.output_directive,
       $.comment_directive,
-      $.graphql_directive,
       $.content,
     )),
 
@@ -44,12 +43,6 @@ module.exports = grammar({
       '<%#',
       optional(alias($.code, $.comment)),
       choice('%>', '-%>', '=%>', '_%>'),
-    ),
-
-    graphql_directive: $ => seq(
-      '<%graphql',
-      optional($.code),
-      '%>',
     ),
   },
 });
