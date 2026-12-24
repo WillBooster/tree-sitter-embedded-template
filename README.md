@@ -14,7 +14,8 @@ to its authors and contributors. This is not an official release of that project
 
 It parses templating languages such as ERB and EJS, in which scripting code is embedded in text with the delimiters
 `<%` and `%>`. This fork extends upstream's version 0.25.0 grammar with EJS output-tag whitespace slurping,
-trimming closers on comments, and the `=%>` closer on statements. The Eta grammar parses `<%~ it.html %>` as raw output. In ERB
+trimming closers on comments, and the `=%>` closer on statements. It parses the `<%graphql` sections that the graphql-client
+gem preprocesses as ordinary directives. The Eta grammar parses `<%~ it.html %>` as raw output. In ERB
 and EJS, the same tilde belongs to the code inside a statement.
 It generates the parser with the
 [WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter) generator (ABI `0x57420015`). The parser loads only

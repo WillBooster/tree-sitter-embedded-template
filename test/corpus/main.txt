@@ -172,7 +172,7 @@ Empty directives
   (content)
   (comment_directive)
   (content)
-  (graphql_directive)
+  (directive (code))
   (content)
   (directive)
   (content)

@@ -21,10 +21,6 @@
           },
           {
             "type": "SYMBOL",
-            "name": "graphql_directive"
-          },
-          {
-            "type": "SYMBOL",
             "name": "content"
           }
         ]
@@ -228,31 +224,6 @@
               "value": "_%>"
             }
           ]
-        }
-      ]
-    },
-    "graphql_directive": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "<%graphql"
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "code"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "STRING",
-          "value": "%>"
         }
       ]
     }
