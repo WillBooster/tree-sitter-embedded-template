@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Parses real-world ERB and EJS templates cloned into examples/ and rewrites script/known-failures.txt, the list of
+# Parses real-world ERB, EJS, and Eta templates cloned into examples/ and rewrites script/known-failures.txt, the list of
 # files that fail to parse. With --check, fails instead when that list would change.
 
 set -euo pipefail
@@ -62,37 +62,53 @@ clone forem https://github.com/forem/forem 6f45e4edea82259a7cc34f81f8a7b3bc5e416
   /app/views/articles/ /app/views/users/ /app/views/dashboard/ # AGPL-3.0-or-later
 clone hexo-theme-light https://github.com/hexojs/hexo-theme-light 3a602756ba91e06ea49dc852452e8a2902105abe \
   /layout/ # MIT
+clone firekylin https://github.com/firekylin/firekylin 8d576a6367a54c39aca589effb50e85252fb4c21 '*.eta' # GPL-3.0
+clone fliegdoc https://github.com/fliegwerk/fliegdoc e971b047716da5ba6196bbd4ceeb534aacd5363a '*.eta' # MIT
+clone stati https://github.com/ianchak/stati 51931d47dcf3f2b8657c61ef61980d2032b570ff '*.eta' # MIT
 
 files=$(mktemp)
 output=$(mktemp)
 failures=$(mktemp)
 trap 'rm -f "$files" "$output" "$failures"' EXIT
 
-find examples -type f \( -name '*.erb' -o -name '*.ejs' \) -print | LC_ALL=C sort > "$files"
+# Parses the example files with the given extensions with the grammar in the given directory and adds those that fail to
+# $failures.
+parse() {
+  local grammar=$1 names=() extension total expected
+  shift
+  for extension in "$@"; do
+    names+=(-o -name "*.$extension")
+  done
+  find examples -type f \( "${names[@]:1}" \) -print | LC_ALL=C sort > "$files"
 
-# The CLI exits non-zero whenever a file fails, so the output decides success. `--time` makes it print
-# a line for each file, including files that exceed `--timeout` (2 s), which bounds a runaway parse.
-script/tree-sitter parse --grammar-path . -q -s --time --timeout 2000000 \
-  --paths "$files" > "$output" || true
-if ! grep -q '^Total parses' "$output"; then
-  cat "$output" >&2
-  exit 1
-fi
-grep '^Total parses' "$output"
-# With an empty known-failures.txt, a run that parses no file would pass, so every file found must have been parsed.
-total=$(sed -n 's/^Total parses: \([0-9]*\);.*/\1/p' "$output")
-expected=$(grep -c . "$files" || true)
-if [[ $expected == 0 || $total != "$expected" ]]; then
-  echo "Parsed $total of $expected example files" >&2
-  exit 1
-fi
-# A timeout depends on the machine, so it is no expected failure.
-if grep -q 'timed out' "$output"; then
-  echo 'These files exceeded the parse timeout; known-failures.txt is left unchanged:' >&2
-  awk '/timed out/{print $1}' "$output" >&2
-  exit 1
-fi
-awk '/ERROR|MISSING/{print $1}' "$output" | LC_ALL=C sort > "$failures"
+  # The CLI exits non-zero whenever a file fails, so the output decides success. `--time` makes it print
+  # a line for each file, including files that exceed `--timeout` (2 s), which bounds a runaway parse.
+  script/tree-sitter parse --grammar-path "$grammar" -q -s --time --timeout 2000000 \
+    --paths "$files" > "$output" || true
+  if ! grep -q '^Total parses' "$output"; then
+    cat "$output" >&2
+    exit 1
+  fi
+  grep '^Total parses' "$output"
+  # With an empty known-failures.txt, a run that parses no file would pass, so every file found must have been parsed.
+  total=$(sed -n 's/^Total parses: \([0-9]*\);.*/\1/p' "$output")
+  expected=$(grep -c . "$files" || true)
+  if [[ $expected == 0 || $total != "$expected" ]]; then
+    echo "Parsed $total of $expected example files" >&2
+    exit 1
+  fi
+  # A timeout depends on the machine, so it is no expected failure.
+  if grep -q 'timed out' "$output"; then
+    echo 'These files exceeded the parse timeout; known-failures.txt is left unchanged:' >&2
+    awk '/timed out/{print $1}' "$output" >&2
+    exit 1
+  fi
+  awk '/ERROR|MISSING/{print $1}' "$output" >> "$failures"
+}
+
+parse . erb ejs
+parse eta eta
+LC_ALL=C sort -o "$failures" "$failures"
 if [[ $check == true ]]; then
   if ! diff -u script/known-failures.txt "$failures" >&2; then
     echo 'The files failing to parse differ from script/known-failures.txt (- fixed, + broken).' >&2
