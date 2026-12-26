@@ -19,10 +19,10 @@ gem preprocesses as ordinary directives. The Eta grammar parses `<%~ it.html %>`
 and EJS, the same tilde belongs to the code inside a statement.
 In the ERB and EJS grammar, a directive's delimiters are anonymous nodes named `<%`, `<%=`, `<%#`, and `%>` in every variant (`<%-` is a `<%=` node, `-%>` a `%>` node); the node's text tells the variants apart.
 It generates the parser with the
-[WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter) generator (ABI `0x57420015`). The parser loads only
+[WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter) generator (ABI `0x57420016`). The parser loads only
 with that fork's runtime ([willbooster-tree-sitter](https://crates.io/crates/willbooster-tree-sitter),
 [@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter)); upstream's runtime rejects it.
-This package supports versions 33.4.0 through 33.x, 36.0.3 through 36.x, 38.x, 52.0.2 through 52.x, or 53.0.0 and later and is tested with 54.0.0.
+This package supports versions 56.0.0 and later and is tested with 58.0.4.
 
 ## Support Scope
 
@@ -37,7 +37,7 @@ recovery produces may change; such changes are released as new major versions.
 ## Usage
 
 The npm package ships `tree-sitter-embedded_template.wasm` for
-[@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter) version 33.4.0 through 33.x, 36.0.3 through 36.x, 38.x, 52.0.2 through 52.x, or 53.0.0 and later, which runs in Node.js, Bun, browsers, and Cloudflare Workers.
+[@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter) version 56.0.0 and later, which runs in Node.js, Bun, browsers, and Cloudflare Workers.
 In Node.js and Bun, load the grammar from its path:
 
 ```js
@@ -88,7 +88,7 @@ In Rust, depend on the [crate](https://crates.io/crates/willbooster-tree-sitter-
 fuzzed with:
 
 ```sh
-cargo add willbooster-tree-sitter@54.0.0 --rename tree-sitter
+cargo add willbooster-tree-sitter@58.0.4 --rename tree-sitter
 cargo add willbooster-tree-sitter-embedded-template --rename tree-sitter-embedded-template
 ```
 
