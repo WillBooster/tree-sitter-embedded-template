@@ -7,6 +7,8 @@
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
+const closingDelimiter = alias(/[-=_]?%>/, '%>');
+
 module.exports = grammar({
   name: 'embedded_template',
 
@@ -28,21 +30,21 @@ module.exports = grammar({
     content: _ => prec.right(repeat1(choice(/[^<]+|<([^<%][^<]*)?/, '<%%'))),
 
     directive: $ => seq(
-      choice('<%', '<%_', '<%|'),
+      alias(/<%[_|]?/, '<%'),
       optional($.code),
-      choice('%>', '-%>', '=%>', '_%>'),
+      closingDelimiter,
     ),
 
     output_directive: $ => seq(
-      choice('<%=', '<%==', '<%|=', '<%|==', '<%-'),
+      alias(/<%(\|?==?|-)/, '<%='),
       optional($.code),
-      choice('%>', '-%>', '=%>', '_%>'),
+      closingDelimiter,
     ),
 
     comment_directive: $ => seq(
       '<%#',
       optional(alias($.code, $.comment)),
-      choice('%>', '-%>', '=%>', '_%>'),
+      closingDelimiter,
     ),
   },
 });

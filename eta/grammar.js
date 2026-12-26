@@ -1,3 +1,4 @@
+const closingDelimiter = alias(/[-_]?%>/, '%>');
 const whitespace = /[\t-\r\p{Zs}\u2028\u2029\uFEFF]/u;
 
 module.exports = grammar({
@@ -7,12 +8,12 @@ module.exports = grammar({
   rules: {
     template: ($) => repeat(choice($.directive, $.output_directive, $.content)),
 
-    directive: ($) => seq(/<%[-_]?/, optional($.code), choice('%>', '-%>', '_%>')),
+    directive: ($) => seq(/<%[-_]?/, optional($.code), closingDelimiter),
 
     output_directive: ($) => seq(
       token(seq(/<%[-_]?/, repeat(whitespace), /[=~]/)),
       optional($.code),
-      choice('%>', '-%>', '_%>'),
+      closingDelimiter,
     ),
 
     content: () => prec.right(repeat1(/[^<]+|<([^<%][^<]*)?/)),
