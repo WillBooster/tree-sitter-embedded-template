@@ -25,11 +25,6 @@
     }
   },
   {
-    "type": "content",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "directive",
     "named": true,
     "fields": {},
@@ -102,5 +97,9 @@
   {
     "type": "<%=",
     "named": false
+  },
+  {
+    "type": "content",
+    "named": true
   }
 ]

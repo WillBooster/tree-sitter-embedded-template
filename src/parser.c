@@ -7,10 +7,10 @@
 #endif
 
 #define TS_GENERATION_PROFILED 1
-#define STATE_COUNT 21
+#define STATE_COUNT 19
 #define LARGE_STATE_COUNT 2
 #define LEX_STATE_COUNT 20
-#define SYMBOL_COUNT 16
+#define SYMBOL_COUNT 14
 #define ALIAS_COUNT 1
 #define TOKEN_COUNT 7
 #define EXTERNAL_TOKEN_COUNT 0
@@ -22,21 +22,19 @@
 
 enum ts_symbol_identifiers {
   aux_sym_code_token1 = 1,
-  aux_sym_content_token1 = 2,
+  sym_content = 2,
   aux_sym_directive_token1 = 3,
   aux_sym_directive_token2 = 4,
   aux_sym_output_directive_token1 = 5,
   anon_sym_LT_PERCENT_POUND = 6,
   sym_template = 7,
   sym_code = 8,
-  sym_content = 9,
-  sym_directive = 10,
-  sym_output_directive = 11,
-  sym_comment_directive = 12,
-  aux_sym_template_repeat1 = 13,
-  aux_sym_code_repeat1 = 14,
-  aux_sym_content_repeat1 = 15,
-  alias_sym_comment = 16,
+  sym_directive = 9,
+  sym_output_directive = 10,
+  sym_comment_directive = 11,
+  aux_sym_template_repeat1 = 12,
+  aux_sym_code_repeat1 = 13,
+  alias_sym_comment = 14,
 };
 
 static const uint8_t ts_string_data[] = {
@@ -44,71 +42,63 @@ static const uint8_t ts_string_data[] = {
   111, 117, 116, 112, 117, 116, 95, 100, 105, 114, 101, 99, 116, 105, 118, 101, 
   0, 99, 111, 109, 109, 101, 110, 116, 95, 100, 105, 114, 101, 99, 116, 105, 
   118, 101, 0, 116, 101, 109, 112, 108, 97, 116, 101, 0, 99, 111, 100, 101, 
-  0, 101, 110, 100, 0, 37, 62, 0, 60, 37, 61, 0, 99, 111, 110, 116, 
-  101, 110, 116, 95, 114, 101, 112, 101, 97, 116, 49, 0, 116, 101, 109, 112, 
+  0, 101, 110, 100, 0, 37, 62, 0, 60, 37, 61, 0, 116, 101, 109, 112, 
   108, 97, 116, 101, 95, 114, 101, 112, 101, 97, 116, 49, 0, 99, 111, 100, 
-  101, 95, 114, 101, 112, 101, 97, 116, 49, 0, 99, 111, 110, 116, 101, 110, 
-  116, 95, 116, 111, 107, 101, 110, 49, 0, 99, 111, 100, 101, 95, 116, 111, 
-  107, 101, 110, 49, 0, 60, 37, 0, 60, 37, 35, 0, 
+  101, 95, 114, 101, 112, 101, 97, 116, 49, 0, 99, 111, 100, 101, 95, 116, 
+  111, 107, 101, 110, 49, 0, 60, 37, 0, 60, 37, 35, 0, 
 };
 
 static const uint32_t ts_symbol_name_offsets[] = {
   [ts_builtin_sym_end] = 65,
-  [aux_sym_code_token1] = 137,
-  [aux_sym_content_token1] = 122,
-  [aux_sym_directive_token1] = 149,
+  [aux_sym_code_token1] = 106,
+  [sym_content] = 0,
+  [aux_sym_directive_token1] = 118,
   [aux_sym_directive_token2] = 69,
   [aux_sym_output_directive_token1] = 72,
-  [anon_sym_LT_PERCENT_POUND] = 152,
+  [anon_sym_LT_PERCENT_POUND] = 121,
   [sym_template] = 51,
   [sym_code] = 60,
-  [sym_content] = 0,
   [sym_directive] = 41,
   [sym_output_directive] = 16,
   [sym_comment_directive] = 33,
-  [aux_sym_template_repeat1] = 92,
-  [aux_sym_code_repeat1] = 109,
-  [aux_sym_content_repeat1] = 76,
+  [aux_sym_template_repeat1] = 76,
+  [aux_sym_code_repeat1] = 93,
   [alias_sym_comment] = 8,
 };
 
 static const TSSymbol ts_symbol_map[] = {
   [ts_builtin_sym_end] = ts_builtin_sym_end,
   [aux_sym_code_token1] = aux_sym_code_token1,
-  [aux_sym_content_token1] = aux_sym_content_token1,
+  [sym_content] = sym_content,
   [aux_sym_directive_token1] = aux_sym_directive_token1,
   [aux_sym_directive_token2] = aux_sym_directive_token2,
   [aux_sym_output_directive_token1] = aux_sym_output_directive_token1,
   [anon_sym_LT_PERCENT_POUND] = anon_sym_LT_PERCENT_POUND,
   [sym_template] = sym_template,
   [sym_code] = sym_code,
-  [sym_content] = sym_content,
   [sym_directive] = sym_directive,
   [sym_output_directive] = sym_output_directive,
   [sym_comment_directive] = sym_comment_directive,
   [aux_sym_template_repeat1] = aux_sym_template_repeat1,
   [aux_sym_code_repeat1] = aux_sym_code_repeat1,
-  [aux_sym_content_repeat1] = aux_sym_content_repeat1,
   [alias_sym_comment] = alias_sym_comment,
 };
 
 static const uint8_t ts_symbol_metadata[] = {
   [ts_builtin_sym_end] = 2,
   [aux_sym_code_token1] = 0,
-  [aux_sym_content_token1] = 0,
+  [sym_content] = 3,
   [aux_sym_directive_token1] = 1,
   [aux_sym_directive_token2] = 1,
   [aux_sym_output_directive_token1] = 1,
   [anon_sym_LT_PERCENT_POUND] = 1,
   [sym_template] = 3,
   [sym_code] = 3,
-  [sym_content] = 3,
   [sym_directive] = 3,
   [sym_output_directive] = 3,
   [sym_comment_directive] = 3,
   [aux_sym_template_repeat1] = 0,
   [aux_sym_code_repeat1] = 0,
-  [aux_sym_content_repeat1] = 0,
   [alias_sym_comment] = 3,
 };
 
@@ -123,7 +113,7 @@ static const TSSymbol ts_alias_sequences[4] = {
 };
 
 static const uint16_t ts_lex_table[] = {
-  310, 0, 20, 14, 10, 1, 1, 43, 0, 0, 0, 0, 0, 1, 1, 1, 
+  310, 0, 20, 15, 10, 1, 1, 43, 0, 0, 0, 0, 0, 1, 1, 1, 
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 
   2, 1, 3, 1, 1, 1, 1, 1, 1, 1, 4, 1, 1, 1, 1, 1, 
@@ -132,16 +122,16 @@ static const uint16_t ts_lex_table[] = {
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 8, 1, 1, 1, 
   1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 
   1, 1, 1, 1, 1, 1, 1, 1, 1, 9, 1, 1, 1, 65535, 16, 1, 
-  7, 1, 8202, 0, 0, 2, 8205, 0, 5, 3, 0, 0, 19, 4, 0, 0, 
-  16, 5, 13, 0, 0, 0, 0, 1, 0, 0, 0, 16386, 29, 6, 0, 16386, 
-  14, 7, 10, 16386, 22, 8, 0, 16386, 0, 0, 0, 16387, 25, 9, 13, 16387, 
-  33, 10, 13, 16387, 0, 0, 0, 16388, 0, 11, 0, 16388, 28, 12, 0, 16388, 
-  0, 0, 0, 16389, 0, 0, 0, 16390, 29, 13, 0, 16390, 0, 0, 0, 16391, 
-  2, 6, 65535, 0, 11, 20, 11, 11, 11, 18, 2, 8204, 11, 19, 1, 6, 
-  11, 14, 11, 16, 1, 8200, 1, 8201, 3, 17, 1, 8201, 7, 0, 1, 8201, 
-  5, 0, 7, 3, 7, 0, 5, 0, 7, 0, 5, 0, 7, 0, 8, 10, 
-  8, 10, 9, 0, 4, 7, 8, 10, 9, 15, 8, 10, 9, 0, 8, 10, 
-  6, 4, 10, 0, 12, 19, 13, 18, 6, 17, 65535, 0, 10, 5, 65535, 0, 
+  7, 1, 8203, 0, 0, 2, 8205, 0, 9, 3, 0, 0, 16, 4, 13, 0, 
+  19, 5, 0, 0, 27, 6, 0, 0, 0, 0, 0, 1, 0, 0, 0, 16386, 
+  29, 7, 0, 16386, 14, 8, 11, 16386, 22, 9, 0, 16386, 25, 10, 13, 16387, 
+  33, 11, 13, 16387, 0, 0, 0, 16388, 0, 12, 0, 16388, 29, 13, 0, 16388, 
+  0, 0, 0, 16389, 0, 0, 0, 16390, 31, 14, 0, 16390, 0, 0, 0, 16391, 
+  2, 7, 65535, 0, 12, 20, 12, 13, 12, 18, 2, 8204, 12, 19, 1, 7, 
+  12, 14, 12, 16, 1, 8201, 1, 8202, 3, 13, 1, 8202, 8, 0, 1, 8202, 
+  4, 0, 8, 5, 8, 0, 4, 3, 8, 0, 4, 0, 8, 0, 9, 11, 
+  9, 11, 10, 0, 5, 17, 9, 11, 10, 15, 9, 11, 10, 0, 9, 11, 
+  7, 6, 11, 0, 6, 8, 13, 19, 7, 17, 14, 18, 11, 4, 65535, 0, 
   65535, 0, 65535, 0, 65535, 0, 
 };
 
@@ -153,7 +143,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][TOKEN_COUNT] = {
   },
   [STATE(1)] = {
     [ts_builtin_sym_end] = ACTIONS(32770),
-    [aux_sym_content_token1] = ACTIONS(32771),
+    [sym_content] = ACTIONS(32771),
     [aux_sym_directive_token1] = ACTIONS(4),
     [aux_sym_output_directive_token1] = ACTIONS(32773),
     [anon_sym_LT_PERCENT_POUND] = ACTIONS(32774),
@@ -162,92 +152,81 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][TOKEN_COUNT] = {
 
 static const uint16_t ts_small_parse_table[] = {
   [0] =
-    11, 6, 2, 2, 2, 2, 2, 5, 4, 
-  [9] =
-    17726, 9, 0, 0, 0, 0, 
-  [15] =
-    174, 24576, 177, 0, 188, 0, 199, 32768, 202, 32768, 205, 32768, 210, 24576, 213, 32768, 
-    216, 32768, 221, 32768, 
-  [35] =
-    5, 0, 32775, 2, 32771, 3, 4, 5, 32773, 6, 32774, 
-  [46] =
-    2, 8, 1, 3, 32776, 4, 0, 2, 5, 6, 
-  [56] =
-    5, 0, 32777, 2, 32778, 3, 9, 5, 32777, 6, 32777, 
-  [67] =
-    2, 1, 11, 4, 32780, 
-  [72] =
-    1, 4, 32781, 
-  [75] =
-    2, 14, 1, 3, 32782, 4, 0, 2, 5, 6, 
-  [85] =
-    2, 1, 15, 4, 32784, 
-  [90] =
+    10, 5, 2, 2, 2, 2, 4, 
+  [7] =
+    16798, 2, 0, 0, 0, 0, 
+  [13] =
+    147, 24576, 150, 0, 157, 0, 164, 32768, 167, 24576, 170, 32768, 175, 32768, 180, 32768, 
+  [29] =
+    5, 0, 32775, 2, 32776, 3, 4, 5, 32773, 6, 32774, 
+  [40] =
+    2, 9, 1, 3, 32777, 4, 0, 2, 5, 6, 
+  [50] =
+    2, 1, 10, 4, 32779, 
+  [55] =
+    1, 4, 32780, 
+  [58] =
+    2, 13, 1, 3, 32781, 4, 0, 2, 5, 6, 
+  [68] =
+    2, 1, 14, 4, 32783, 
+  [73] =
+    2, 1, 14, 4, 32784, 
+  [78] =
     2, 17, 1, 3, 32785, 4, 0, 2, 5, 6, 
-  [100] =
-    2, 1, 15, 4, 32786, 
-  [105] =
-    1, 0, 32787, 
-  [108] =
-    2, 20, 1, 3, 32788, 4, 0, 2, 5, 6, 
-  [118] =
-    1, 4, 32789, 
-  [121] =
-    2, 22, 1, 3, 32790, 4, 0, 2, 5, 6, 
-  [131] =
+  [88] =
+    1, 0, 32786, 
+  [91] =
+    2, 19, 1, 3, 32787, 4, 0, 2, 5, 6, 
+  [101] =
+    1, 4, 32788, 
+  [104] =
+    2, 21, 1, 3, 32789, 4, 0, 2, 5, 6, 
+  [114] =
+    2, 1, 14, 4, 32790, 
+  [119] =
     2, 23, 1, 3, 32791, 4, 0, 2, 5, 6, 
-  [141] =
-    2, 1, 15, 4, 32792, 
-  [146] =
-    2, 25, 1, 3, 32793, 4, 0, 2, 5, 6, 
-  [156] =
-    2, 26, 1, 3, 32794, 4, 0, 2, 5, 6, 
-  [166] =
-    2, 1, 27, 4, 32795, 
-  [171] =
-    1, 4, 32796, 
-  [174] =
-    0, 1, 48768, 
-  [177] =
-    2, 4, 1, 15, 3, 5, 9, 10, 11, 12, 13, 
-  [188] =
-    2, 4, 1, 15, 65535, 5, 9, 10, 11, 12, 13, 
-  [199] =
-    1, 15, 14, 
-  [202] =
-    1, 14, 19, 
-  [205] =
-    2, 8, 13, 14, 5, 
-  [210] =
-    0, 1, 16640, 
-  [213] =
-    1, 15, 65535, 
-  [216] =
-    2, 8, 20, 14, 5, 
-  [221] =
-    1, 14, 65535, 
+  [129] =
+    2, 24, 1, 3, 32792, 4, 0, 2, 5, 6, 
+  [139] =
+    2, 1, 25, 4, 32793, 
+  [144] =
+    1, 4, 32794, 
+  [147] =
+    0, 1, 7808, 
+  [150] =
+    1, 3, 4, 9, 10, 11, 12, 
+  [157] =
+    1, 65535, 4, 9, 10, 11, 12, 
+  [164] =
+    1, 13, 17, 
+  [167] =
+    0, 1, 8448, 
+  [170] =
+    2, 8, 12, 13, 4, 
+  [175] =
+    2, 8, 18, 13, 4, 
+  [180] =
+    1, 13, 65535, 
 };
 
 static const uint32_t ts_small_parse_table_map[] = {
-  [SMALL_STATE(2)] = 2147483683,
-  [SMALL_STATE(3)] = 46,
-  [SMALL_STATE(4)] = 2147483704,
-  [SMALL_STATE(5)] = 2147483715,
-  [SMALL_STATE(6)] = 2147483720,
-  [SMALL_STATE(7)] = 75,
-  [SMALL_STATE(8)] = 2147483733,
-  [SMALL_STATE(9)] = 90,
-  [SMALL_STATE(10)] = 2147483748,
-  [SMALL_STATE(11)] = 2147483753,
-  [SMALL_STATE(12)] = 108,
-  [SMALL_STATE(13)] = 2147483766,
-  [SMALL_STATE(14)] = 121,
-  [SMALL_STATE(15)] = 131,
-  [SMALL_STATE(16)] = 2147483789,
-  [SMALL_STATE(17)] = 146,
-  [SMALL_STATE(18)] = 156,
-  [SMALL_STATE(19)] = 2147483814,
-  [SMALL_STATE(20)] = 2147483819,
+  [SMALL_STATE(2)] = 2147483677,
+  [SMALL_STATE(3)] = 40,
+  [SMALL_STATE(4)] = 2147483698,
+  [SMALL_STATE(5)] = 2147483703,
+  [SMALL_STATE(6)] = 58,
+  [SMALL_STATE(7)] = 2147483716,
+  [SMALL_STATE(8)] = 2147483721,
+  [SMALL_STATE(9)] = 78,
+  [SMALL_STATE(10)] = 2147483736,
+  [SMALL_STATE(11)] = 91,
+  [SMALL_STATE(12)] = 2147483749,
+  [SMALL_STATE(13)] = 104,
+  [SMALL_STATE(14)] = 2147483762,
+  [SMALL_STATE(15)] = 119,
+  [SMALL_STATE(16)] = 129,
+  [SMALL_STATE(17)] = 2147483787,
+  [SMALL_STATE(18)] = 2147483792,
 };
 
 static const TSLexerMode ts_lex_modes[] = {
@@ -256,53 +235,49 @@ static const TSLexerMode ts_lex_modes[] = {
 };
 
 static const uint8_t ts_lex_mode_ids[STATE_COUNT] = {
-  0, 1, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1, 
-  0, 1, 1, 0, 0, 
+  0, 1, 1, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 
+  1, 0, 0, 
 };
 
 static const uint32_t ts_parse_actions[] = {
   [0] = ACTION_LIST(0),
   [1] = ACTION_LIST(1) | RECOVER(),
-  [2] = ACTION_LIST(1) | REDUCE(29),
-  [3] = ACTION_LIST(1) | SHIFT(4),
-  [4] = ACTION_LIST(1) | SHIFT(10),
+  [2] = ACTION_LIST(1) | REDUCE(27),
+  [3] = ACTION_LIST(1) | SHIFT(2),
+  [4] = ACTION_LIST(1) | SHIFT(7),
   [5] = ACTION_LIST(1) | SHIFT(8),
-  [6] = ACTION_LIST(1) | SHIFT(16),
-  [7] = ACTION_LIST(1) | REDUCE(31),
-  [8] = ACTION_LIST(1) | REDUCE(33),
-  [9] = ACTION_LIST(1) | REDUCE(35),
-  [10] = ACTION_LIST(1) | SHIFT(14),
-  [11] = ACTION_LIST(1) | SHIFT(19),
-  [12] = ACTION_LIST(1) | REDUCE(37),
-  [13] = ACTION_LIST(1) | SHIFT(7),
-  [14] = ACTION_LIST(1) | REDUCE(39),
-  [15] = ACTION_LIST(1) | SHIFT(5),
+  [6] = ACTION_LIST(1) | SHIFT(14),
+  [7] = ACTION_LIST(1) | REDUCE(29),
+  [8] = ACTION_LIST(1) | SHIFT(3),
+  [9] = ACTION_LIST(1) | REDUCE(31),
+  [10] = ACTION_LIST(1) | SHIFT(17),
+  [11] = ACTION_LIST(1) | REDUCE(33),
+  [12] = ACTION_LIST(1) | SHIFT(6),
+  [13] = ACTION_LIST(1) | REDUCE(35),
+  [14] = ACTION_LIST(1) | SHIFT(4),
+  [15] = ACTION_LIST(1) | SHIFT(13),
   [16] = ACTION_LIST(1) | SHIFT(9),
-  [17] = ACTION_LIST(1) | REDUCE(41),
-  [18] = ACTION_LIST(1) | SHIFT(15),
-  [19] = ACTION_LIST(1) | ACCEPT_INPUT(),
-  [20] = ACTION_LIST(1) | REDUCE(43),
-  [21] = ACTION_LIST(1) | SHIFT(12),
-  [22] = ACTION_LIST(1) | REDUCE(45),
-  [23] = ACTION_LIST(1) | REDUCE(47),
-  [24] = ACTION_LIST(1) | SHIFT(17),
-  [25] = ACTION_LIST(1) | REDUCE(49),
-  [26] = ACTION_LIST(1) | REDUCE(51),
-  [27] = ACTION_LIST(1) | REDUCE(53),
-  [28] = ACTION_LIST(1) | SHIFT(18),
-  [29] = REDUCE_RECORD(sym_template, 0, 0, 0),
-  [31] = REDUCE_RECORD(sym_template, 1, 0, 0),
-  [33] = REDUCE_RECORD(aux_sym_template_repeat1, 2, 0, 0),
-  [35] = REDUCE_RECORD(sym_content, 1, 0, 0),
-  [37] = REDUCE_RECORD(sym_code, 1, 0, 0),
-  [39] = REDUCE_RECORD(sym_directive, 3, 0, 0),
-  [41] = REDUCE_RECORD(sym_output_directive, 2, 0, 0),
-  [43] = REDUCE_RECORD(sym_output_directive, 3, 0, 0),
-  [45] = REDUCE_RECORD(aux_sym_content_repeat1, 2, 0, 0),
-  [47] = REDUCE_RECORD(sym_directive, 2, 0, 0),
-  [49] = REDUCE_RECORD(sym_comment_directive, 2, 0, 0),
-  [51] = REDUCE_RECORD(sym_comment_directive, 3, 0, 1),
-  [53] = REDUCE_RECORD(aux_sym_code_repeat1, 2, 0, 0),
+  [17] = ACTION_LIST(1) | REDUCE(37),
+  [18] = ACTION_LIST(1) | ACCEPT_INPUT(),
+  [19] = ACTION_LIST(1) | REDUCE(39),
+  [20] = ACTION_LIST(1) | SHIFT(11),
+  [21] = ACTION_LIST(1) | REDUCE(41),
+  [22] = ACTION_LIST(1) | SHIFT(15),
+  [23] = ACTION_LIST(1) | REDUCE(43),
+  [24] = ACTION_LIST(1) | REDUCE(45),
+  [25] = ACTION_LIST(1) | REDUCE(47),
+  [26] = ACTION_LIST(1) | SHIFT(16),
+  [27] = REDUCE_RECORD(sym_template, 0, 0, 0),
+  [29] = REDUCE_RECORD(sym_template, 1, 0, 0),
+  [31] = REDUCE_RECORD(aux_sym_template_repeat1, 2, 0, 0),
+  [33] = REDUCE_RECORD(sym_code, 1, 0, 0),
+  [35] = REDUCE_RECORD(sym_directive, 3, 0, 0),
+  [37] = REDUCE_RECORD(sym_output_directive, 2, 0, 0),
+  [39] = REDUCE_RECORD(sym_output_directive, 3, 0, 0),
+  [41] = REDUCE_RECORD(sym_directive, 2, 0, 0),
+  [43] = REDUCE_RECORD(sym_comment_directive, 2, 0, 0),
+  [45] = REDUCE_RECORD(sym_comment_directive, 3, 0, 1),
+  [47] = REDUCE_RECORD(aux_sym_code_repeat1, 2, 0, 0),
 };
 
 #define LANGUAGE_VERSION 0x57420016
@@ -335,7 +310,7 @@ TS_PUBLIC const TSLanguage *tree_sitter_embedded_template(void) {
     .small_parse_table_map = ts_small_parse_table_map,
     .parse_actions = ts_parse_actions,
     .string_data = (const char *)ts_string_data,
-    .string_data_size = 156,
+    .string_data_size = 125,
     .symbol_name_offsets = ts_symbol_name_offsets,
     .symbol_metadata = ts_symbol_metadata,
     .public_symbol_map = ts_symbol_map,
