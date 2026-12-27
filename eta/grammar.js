@@ -4,6 +4,7 @@ const whitespace = /[\t-\r\p{Zs}\u2028\u2029\uFEFF]/u;
 module.exports = grammar({
   name: 'eta',
   extras: () => [],
+  inline: ($) => [$._string],
 
   rules: {
     template: ($) => repeat(choice($.directive, $.output_directive, $.content)),
@@ -16,7 +17,7 @@ module.exports = grammar({
       closingDelimiter,
     ),
 
-    content: () => prec.right(repeat1(/[^<]+|<([^<%][^<]*)?/)),
+    content: () => /(?:[^<]|<[^<%])+|</,
 
     code: ($) => repeat1(choice(/[^'"`/%_-]+|[%/_-]/, $._string, $._block_comment)),
 

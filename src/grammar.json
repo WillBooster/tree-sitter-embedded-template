@@ -34,15 +34,8 @@
       }
     },
     "content": {
-      "type": "PREC_RIGHT",
-      "value": 0,
-      "content": {
-        "type": "REPEAT1",
-        "content": {
-          "type": "PATTERN",
-          "value": "([^<]|<[^<%])+|<|<%%"
-        }
-      }
+      "type": "PATTERN",
+      "value": "(?:[^<]|<[^<%]|<%%)+|<"
     },
     "directive": {
       "type": "SEQ",

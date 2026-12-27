@@ -55,7 +55,7 @@ test('keeps trimming markers outside comment and statement bodies', async () => 
   }
 });
 
-test('preserves delimiters and escapes across coalesced content and code runs', async () => {
+test('preserves a literal less-than sign before a directive and recognizes escaped delimiters', async () => {
   await Parser.init();
   const parser = new Parser();
   parser.setLanguage(
@@ -69,7 +69,8 @@ test('preserves delimiters and escapes across coalesced content and code runs', 
     expect(
       tree?.rootNode.namedChildren.map((node) => [node.type, node.text, node.namedChildren.map((child) => child.text)])
     ).toEqual([
-      ['content', '<script>if (a < b && c < d) {}</script><', []],
+      ['content', '<script>if (a < b && c < d) {}</script>', []],
+      ['content', '<', []],
       ['output_directive', '<%= x === 0 ? a % 2 : b - 1 %>', [' x === 0 ? a % 2 : b - 1 ']],
       ['content', ' <%% ', []],
       ['directive', '<% y ====%>', [' y ===']],

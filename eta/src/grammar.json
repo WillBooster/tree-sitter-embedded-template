@@ -103,15 +103,8 @@
       ]
     },
     "content": {
-      "type": "PREC_RIGHT",
-      "value": 0,
-      "content": {
-        "type": "REPEAT1",
-        "content": {
-          "type": "PATTERN",
-          "value": "[^<]+|<([^<%][^<]*)?"
-        }
-      }
+      "type": "PATTERN",
+      "value": "(?:[^<]|<[^<%])+|<"
     },
     "code": {
       "type": "REPEAT1",
@@ -394,7 +387,9 @@
   "conflicts": [],
   "precedences": [],
   "externals": [],
-  "inline": [],
+  "inline": [
+    "_string"
+  ],
   "supertypes": [],
   "reserved": {}
 }

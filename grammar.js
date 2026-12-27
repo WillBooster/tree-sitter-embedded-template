@@ -24,7 +24,7 @@ module.exports = grammar({
 
     code: _ => repeat1(/[^%][^%=_-]*|%|%%>/),
 
-    content: _ => prec.right(repeat1(/([^<]|<[^<%])+|<|<%%/)),
+    content: _ => /(?:[^<]|<[^<%]|<%%)+|</,
 
     directive: $ => seq(
       alias(/<%[_|]?/, '<%'),
