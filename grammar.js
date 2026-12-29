@@ -4,7 +4,7 @@
  * @license MIT
  */
 
-/// <reference types="tree-sitter-cli/dsl" />
+/// <reference types="@willbooster/web-tree-sitter/dsl" />
 // @ts-check
 
 const closingDelimiter = alias(/[-=_]?%>/, '%>');
@@ -22,21 +22,17 @@ module.exports = grammar({
       $.content,
     )),
 
-    code: _ => repeat1(/[^%][^%=_-]*|%|%%>/),
+    code: $ => repeat1($._chunk),
+
+    _chunk: _ => /[^%][^%=_-]*|%|%%>/,
 
     content: _ => /(?:[^<]|<[^<%]|<%%)+|</,
 
-    directive: $ => seq(
-      alias(/<%[_|]?/, '<%'),
-      optional($.code),
-      closingDelimiter,
-    ),
+    directive: $ => seq(alias(/<%[_|]?/, '<%'), $._tail),
 
-    output_directive: $ => seq(
-      alias(/<%(\|?==?|-)/, '<%='),
-      optional($.code),
-      closingDelimiter,
-    ),
+    output_directive: $ => seq(alias(/<%(\|?==?|-)/, '<%='), $._tail),
+
+    _tail: $ => seq(optional($.code), closingDelimiter),
 
     comment_directive: $ => seq(
       '<%#',
