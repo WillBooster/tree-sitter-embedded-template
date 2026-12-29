@@ -19,10 +19,10 @@ gem preprocesses as ordinary directives. The Eta grammar parses `<%~ it.html %>`
 and EJS, the same tilde belongs to the code inside a statement.
 In the ERB and EJS grammar, a directive's delimiters are anonymous nodes named `<%`, `<%=`, `<%#`, and `%>` in every variant (`<%-` is a `<%=` node, `-%>` a `%>` node); the node's text tells the variants apart.
 It generates the parser with the
-[WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter) generator (ABI `0x57420016`). The parser loads only
+[WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter) generator (ABI `0x57420017`). The parser loads only
 with that fork's runtime ([willbooster-tree-sitter](https://crates.io/crates/willbooster-tree-sitter),
 [@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter)); upstream's runtime rejects it.
-This package supports versions 56.0.0 and later and is tested with 58.0.4.
+This package supports versions 60.0.3 and later and is tested with 62.0.0.
 
 ## Support Scope
 
@@ -37,7 +37,7 @@ recovery produces may change; such changes are released as new major versions.
 ## Usage
 
 The npm package ships `tree-sitter-embedded_template.wasm` for
-[@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter) version 56.0.0 and later, which runs in Node.js, Bun, browsers, and Cloudflare Workers.
+[@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter) version 60.0.3 and later, which runs in Node.js, Bun, browsers, and Cloudflare Workers.
 In Node.js and Bun, load the grammar from its path:
 
 ```js
@@ -88,7 +88,7 @@ In Rust, depend on the [crate](https://crates.io/crates/willbooster-tree-sitter-
 fuzzed with:
 
 ```sh
-cargo add willbooster-tree-sitter@58.0.4 --rename tree-sitter
+cargo add willbooster-tree-sitter@62.0.0 --rename tree-sitter
 cargo add willbooster-tree-sitter-embedded-template --rename tree-sitter-embedded-template
 ```
 
@@ -117,12 +117,9 @@ not the ones this package ships with. Its first run downloads that CLI from the 
 with `cargo` (whose build runs the CMake that `mise.toml` pins) when the download fails or the release has no binary that runs here. Run other CLI commands through it as
 well (e.g. `script/tree-sitter parse --grammar-path . file.erb`).
 
-`bun run generate` records a fresh generation profile from the applicable `test/corpus` cases, then generates
-compact parser tables. It would also profile files tracked in `examples/`, but this repository tracks none: the
-directory holds only the clones `script/parse-examples` makes. The parser also embeds metadata from `tree-sitter.json`.
-After changing a grammar, `tree-sitter.json`, or a corpus case, run `bun run generate` and commit the changed files in `src/` and `eta/src/`.
-Profiles in `.tmp/generation-profiles/` are temporary and must not be committed. `bun run build-wasm`, `bun run build/ci`,
-and the release build regenerate the parsers before compiling them.
+`bun run generate` generates both parsers with compact tables and metadata from `tree-sitter.json`.
+After changing a grammar or `tree-sitter.json`, run `bun run generate` and commit the changed files in `src/` and `eta/src/`.
+`bun run build-wasm`, `bun run build/ci`, and the release build regenerate the parsers before compiling them.
 
 `bun run test` runs:
 

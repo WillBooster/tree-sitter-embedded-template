@@ -1,10 +1,11 @@
 const closingDelimiter = alias(/[-_]?%>/, '%>');
+// Eta resumes scanning at the closing star, so the slash can also open the next comment.
+const blockComment = /\/\*[^*]*\*+(?:\/\*+|[^*/][^*]*\*+)*\//;
 const whitespace = /[\t-\r\p{Zs}\u2028\u2029\uFEFF]/u;
 
 module.exports = grammar({
   name: 'eta',
   extras: () => [],
-  inline: ($) => [$._string],
 
   rules: {
     template: ($) => repeat(choice($.directive, $.output_directive, $.content)),
@@ -19,16 +20,14 @@ module.exports = grammar({
 
     content: () => /(?:[^<]|<[^<%])+|</,
 
-    code: ($) => repeat1(choice(/[^'"`/%_-]+|[%/_-]/, $._string, $._block_comment)),
-
-    // Eta resumes scanning at the closing star, so the slash can also open the next comment.
-    _block_comment: () => /\/\*[^*]*\*+(?:\/\*+|[^*/][^*]*\*+)*\//,
-
-    _string: () => choice(
+    code: ($) => repeat1(choice(
+      $._chunk,
       quotedString("'", /[^'\\\r\n]+/, /[^']+/),
       quotedString('"', /[^"\\\r\n]+/, /[^"]+/),
       firstCompleteLiteral('`', /[^`]+/, templateLiteral()),
-    ),
+    )),
+
+    _chunk: () => token(choice(/[^'"`/%_-]+|[%/_-]/, blockComment)),
   },
 });
 

@@ -4,22 +4,19 @@ import path from 'node:path';
 import { Language, Parser } from '@willbooster/web-tree-sitter';
 import { expect, test } from 'vitest';
 
-import { generationInputMtime } from '../helpers/generationInputs.js';
-
 const Root = path.join(import.meta.dirname, '../..');
 const WasmPath = path.join(Root, 'tree-sitter-embedded_template.wasm');
 await Parser.init();
 const parser = new Parser();
 parser.setLanguage(await Language.load(WasmPath));
 
-test('uses a Wasm build built from the current parser', () => {
-  const sources = ['grammar.js', 'src/parser.c', 'src/tree_sitter/parser.h'].map(
+test('uses a Wasm build from the current grammar', () => {
+  const sources = ['grammar.js', 'tree-sitter.json', 'src/parser.c', 'src/tree_sitter/parser.h'].map(
     (name) => fs.statSync(path.join(Root, name)).mtimeMs
   );
-  expect(
-    Math.max(generationInputMtime(Root), ...sources) > fs.statSync(WasmPath).mtimeMs,
-    'generation inputs or src/ changed after the Wasm build was built; run `bun run build/ci`'
-  ).toBe(false);
+  expect(fs.statSync(WasmPath).mtimeMs, 'Run `bun run build/ci` to rebuild the Wasm parser').toBeGreaterThanOrEqual(
+    Math.max(...sources)
+  );
 });
 
 test('parses a template that ends in an unclosed directive in linear time', { timeout: 60_000 }, () => {
