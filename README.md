@@ -19,10 +19,10 @@ gem preprocesses as ordinary directives. The Eta grammar parses `<%~ it.html %>`
 and EJS, the same tilde belongs to the code inside a statement.
 In the ERB and EJS grammar, a directive's delimiters are anonymous nodes named `<%`, `<%=`, `<%#`, and `%>` in every variant (`<%-` is a `<%=` node, `-%>` a `%>` node); the node's text tells the variants apart.
 It generates the parser with the
-[WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter) generator (ABI `0x57420017`). The parser loads only
+[WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter) generator (ABI `0x57420018`). The parser loads only
 with that fork's runtime ([willbooster-tree-sitter](https://crates.io/crates/willbooster-tree-sitter),
 [@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter)); upstream's runtime rejects it.
-This package supports versions 60.0.3 and later and is tested with 62.0.0.
+This package supports versions 62.0.3 and later and is tested with 62.0.7.
 
 ## Support Scope
 
@@ -37,7 +37,7 @@ recovery produces may change; such changes are released as new major versions.
 ## Usage
 
 The npm package ships `tree-sitter-embedded_template.wasm` for
-[@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter) version 60.0.3 and later, which runs in Node.js, Bun, browsers, and Cloudflare Workers.
+[@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter) version 62.0.3 and later, which runs in Node.js, Bun, browsers, and Cloudflare Workers.
 In Node.js and Bun, load the grammar from its path:
 
 ```js
@@ -88,7 +88,7 @@ In Rust, depend on the [crate](https://crates.io/crates/willbooster-tree-sitter-
 fuzzed with:
 
 ```sh
-cargo add willbooster-tree-sitter@62.0.0 --rename tree-sitter
+cargo add willbooster-tree-sitter@62.0.7 --rename tree-sitter
 cargo add willbooster-tree-sitter-embedded-template --rename tree-sitter-embedded-template
 ```
 
