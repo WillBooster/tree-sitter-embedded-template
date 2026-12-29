@@ -38,7 +38,8 @@ function quotedString(quote, text, interveningText) {
 
 // Eta's singleQuoteReg, doubleQuoteReg and templateLitReg search forward from the first quote.
 function firstCompleteLiteral(quote, interveningText, literal) {
-  return seq(repeat(seq(quote, optional(interveningText))), literal);
+  // Adjacent matching quotes already form a complete empty literal, so a skipped quote always precedes text.
+  return seq(repeat(seq(quote, interveningText)), literal);
 }
 
 function templateLiteral() {
