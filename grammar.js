@@ -18,6 +18,7 @@ module.exports = grammar({
     template: $ => repeat(choice(
       $.directive,
       $.output_directive,
+      $.dash_directive,
       $.comment_directive,
       $.content,
     )),
@@ -30,7 +31,9 @@ module.exports = grammar({
 
     directive: $ => seq(alias(/<%[_|]?/, '<%'), $._tail),
 
-    output_directive: $ => seq(alias(/<%(\|?==?|-)/, '<%='), $._tail),
+    output_directive: $ => seq(alias(/<%\|?==?/, '<%='), $._tail),
+
+    dash_directive: $ => seq('<%-', $._tail),
 
     _tail: $ => seq(optional($.code), closingDelimiter),
 

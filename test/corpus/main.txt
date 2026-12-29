@@ -146,7 +146,7 @@ Empty directives
   (content)
   (directive (code))
   (content)
-  (output_directive)
+  (dash_directive)
   (content)
   (directive (code))
   (content)
@@ -164,11 +164,11 @@ Empty directives
   (content)
   (output_directive)
   (content)
-  (output_directive)
+  (dash_directive)
   (content)
-  (output_directive)
+  (dash_directive)
   (content)
-  (output_directive)
+  (dash_directive)
   (content)
   (comment_directive)
   (content)
@@ -184,7 +184,7 @@ Empty directives
 )
 
 ==================
-Output directives with whitespace-slurping closers
+EJS output directives with whitespace-slurping closers
 :language(embedded-template)
 ==================
 <%=_%><%-_%>
@@ -193,5 +193,5 @@ Output directives with whitespace-slurping closers
 
 (template
   (output_directive)
-  (output_directive)
+  (dash_directive)
   (content))

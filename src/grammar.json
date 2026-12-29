@@ -17,6 +17,10 @@
           },
           {
             "type": "SYMBOL",
+            "name": "dash_directive"
+          },
+          {
+            "type": "SYMBOL",
             "name": "comment_directive"
           },
           {
@@ -66,10 +70,23 @@
           "type": "ALIAS",
           "content": {
             "type": "PATTERN",
-            "value": "<%(\\|?==?|-)"
+            "value": "<%\\|?==?"
           },
           "named": false,
           "value": "<%="
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_tail"
+        }
+      ]
+    },
+    "dash_directive": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "<%-"
         },
         {
           "type": "SYMBOL",

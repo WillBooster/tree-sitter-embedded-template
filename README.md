@@ -17,7 +17,9 @@ It parses templating languages such as ERB and EJS, in which scripting code is e
 trimming closers on comments, and the `=%>` closer on statements. It parses the `<%graphql` sections that the graphql-client
 gem preprocesses as ordinary directives. The Eta grammar parses `<%~ it.html %>` as raw output. In ERB
 and EJS, the same tilde belongs to the code inside a statement.
-In the ERB and EJS grammar, a directive's delimiters are anonymous nodes named `<%`, `<%=`, `<%#`, and `%>` in every variant (`<%-` is a `<%=` node, `-%>` a `%>` node); the node's text tells the variants apart.
+The shared ERB and EJS grammar parses `<%-` tags as `dash_directive`. In ERB these are statements with
+whitespace trimming, and in EJS they produce raw output. The anonymous delimiter nodes are named
+`<%`, `<%=`, `<%-`, `<%#`, and `%>`. Their text preserves variants such as `-%>`.
 It generates the parser with the
 [WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter) generator (ABI `0x57420018`). The parser loads only
 with that fork's runtime ([willbooster-tree-sitter](https://crates.io/crates/willbooster-tree-sitter),
