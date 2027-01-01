@@ -21,10 +21,10 @@ The shared ERB and EJS grammar parses `<%-` tags as `dash_directive`. In ERB the
 whitespace trimming, and in EJS they produce raw output. The anonymous delimiter nodes are named
 `<%`, `<%=`, `<%-`, `<%#`, and `%>`. Their text preserves variants such as `-%>`.
 It generates the parser with the
-[WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter) generator (ABI `0x57420018`). The parser loads only
+[WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter) generator (ABI `0x57420019`). The parser loads only
 with that fork's runtime ([willbooster-tree-sitter](https://crates.io/crates/willbooster-tree-sitter),
 [@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter)); upstream's runtime rejects it.
-This package supports versions 62.0.3 and later and is tested with 62.0.7.
+This package supports versions 63.0.0 and later and is tested with 63.0.0.
 
 ## Support Scope
 
@@ -39,7 +39,7 @@ recovery produces may change; such changes are released as new major versions.
 ## Usage
 
 The npm package ships `tree-sitter-embedded_template.wasm` for
-[@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter) version 62.0.3 and later, which runs in Node.js, Bun, browsers, and Cloudflare Workers.
+[@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter) version 63.0.0 and later, which runs in Node.js, Bun, browsers, and Cloudflare Workers.
 In Node.js and Bun, load the grammar from its path:
 
 ```js
@@ -90,7 +90,7 @@ In Rust, depend on the [crate](https://crates.io/crates/willbooster-tree-sitter-
 fuzzed with:
 
 ```sh
-cargo add willbooster-tree-sitter@62.0.7 --rename tree-sitter
+cargo add willbooster-tree-sitter@63.0.0 --rename tree-sitter
 cargo add willbooster-tree-sitter-embedded-template --rename tree-sitter-embedded-template
 ```
 
@@ -138,9 +138,6 @@ After changing a grammar or `tree-sitter.json`, run `bun run generate` and commi
   tests, the fuzzer, and the CLI on the latter;
 - tests that load the Wasm build with @willbooster/web-tree-sitter in Chromium (`test/e2e/browser.test.ts`) and in
   Cloudflare Workers with and without Node.js compatibility (`test/e2e/workers.test.ts`).
-
-The tests and `script/parse-examples` compile the parser into `.tmp/tree-sitter-lib` rather than the CLI's cache shared
-by every checkout.
 
 CI also runs these tests on Linux arm64, where the CLI compiles the parser natively, and uses libFuzzer with parser coverage from the pinned runtime.
 AddressSanitizer and UndefinedBehaviorSanitizer instrument the generated grammars and their harness (`.github/workflows/robustness.yml`).
